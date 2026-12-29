@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#020617" />
+  <title>NeonByte Dark Tech Pro v3 — Live Demo | Free Blogger Templates</title>
+  <meta name="description" content="Live preview of NeonByte Dark Tech Pro v3 Blogger XML theme with dark navy neon design, top page navigation, 3-column post grid, social media icons, About section, and dark/light toggle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elev: #070d1f;
+      --surface: #0f172a;
+      --surface-2: #111c34;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-body: #cbd5e1;
+      --muted: #94a3b8;
+      --neon: #38bdf8;
+      --blue: #3b82f6;
+      --violet: #8b5cf6;
+      --green: #34d399;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 14px;
+      --shadow: 0 18px 40px -20px rgba(2, 6, 23, 0.85);
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #e2e8f0;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-body: #334155;
+      --muted: #64748b;
+      --neon: #0284c7;
+      --blue: #2563eb;
+      --shadow: 0 16px 32px -20px rgba(15, 23, 42, 0.2);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Announcement Strip */
+    .demo-strip {
+      background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(59,130,246,0.14), rgba(139,92,246,0.14));
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      padding: 8px 0;
+      text-align: center;
+      color: var(--text);
+    }
+    .demo-strip a {
+      color: var(--neon);
+      font-weight: 600;
+      text-decoration: underline;
+      margin-left: 8px;
+    }
+
+    /* Sticky Header */
+    .nb-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="light"] .nb-header {
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .nb-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 66px;
+    }
+    .nb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nb-brand-mark {
+      font-family: var(--font-mono);
+      color: var(--neon);
+      font-weight: 700;
+    }
+    .nb-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nb-nav a {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nb-nav a:hover, .nb-nav a.active {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--neon);
+    }
+    .nb-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .icon-btn:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-1px);
+    }
+    .menu-btn { display: none; }
+
+    /* Search Bar Drawer */
+    .search-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 12px 0;
+    }
+    .search-drawer.open { display: block; }
+    .search-form {
+      display: flex;
+      gap: 10px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .search-form input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-form input:focus { border-color: var(--neon); }
+
+    /* Hero Section */
+    .nb-hero {
+      padding: 58px 0 46px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 10%, rgba(139, 92, 246, 0.16), transparent 42%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--neon);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .nb-hero h1 {
+      margin: 0 auto 14px;
+      max-width: 780px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .nb-hero h1 span {
+      background: linear-gradient(90deg, var(--neon), var(--blue), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nb-hero p {
+      margin: 0 auto 26px;
+      max-width: 620px;
+      font-size: 16.5px;
+      color: var(--text-body);
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon), var(--blue));
+      color: #020617;
+      box-shadow: 0 10px 26px -10px rgba(56, 189, 248, 0.75);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-2px);
+    }
+
+    /* Social Strip */
+    .social-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-pill:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-1px);
+    }
+    .social-pill svg { width: 15px; height: 15px; fill: currentColor; }
+
+    /* Section Header */
+    .section { padding: 48px 0; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+      padding-left: 12px;
+      border-left: 4px solid var(--neon);
+    }
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 3-Column Post Grid */
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--neon);
+    }
+    .card-thumb {
+      height: 185px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+    .thumb-ai {
+      background: linear-gradient(135deg, #082f49 0%, #0284c7 48%, #4f46e5 100%);
+    }
+    .thumb-dev {
+      background: linear-gradient(135deg, #0f172a 0%, #0e7490 52%, #059669 100%);
+    }
+    .thumb-sec {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #0891b2 100%);
+    }
+    .thumb-code {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(248, 250, 252, 0.92);
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 16px;
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.35;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .card-title a:hover { color: var(--neon); }
+    .card-snippet {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--text-body);
+      flex: 1;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 13px;
+    }
+    .read-more {
+      color: var(--neon);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* About & Editable Widgets Showcase */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--text);
+    }
+    .panel p { margin: 0 0 14px; font-size: 14.5px; color: var(--text-body); }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--neon);
+    }
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .checklist li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-body);
+    }
+    .checklist li:last-child { border-bottom: 0; }
+    .checklist strong { color: var(--text); }
+
+    /* Footer */
+    .nb-footer {
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      padding: 44px 0 24px;
+      margin-top: 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nb-footer h4 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .nb-footer ul { list-style: none; margin: 0; padding: 0; }
+    .nb-footer li { margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+    .nb-footer a:hover { color: var(--neon); }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .menu-btn { display: inline-flex; }
+      .nb-nav {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 20px;
+      }
+      .nb-nav.open { display: flex; }
+      .post-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nb-hero { padding: 40px 0 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip">
+    Live Preview of <strong>NeonByte Dark Tech Pro v3</strong> Blogger XML Theme
+    <a href="https://raw.githubusercontent.com/2512927/blogger-templates/main/NeonByte-DarkTech-Theme-Pro-v3.zip">Download ZIP ↓</a>
+  </div>
+
+  <header class="nb-header">
+    <div class="container nb-header-inner">
+      <a class="nb-brand" href="#top"><span class="nb-brand-mark">&gt;_</span> NeonByte</a>
+
+      <nav class="nb-nav" id="nbNav" aria-label="Top Pages">
+        <a class="active" href="#top">Home</a>
+        <a href="#articles">Tech &amp; AI</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#footer">Privacy Policy</a>
+      </nav>
+
+      <div class="nb-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">&#128269;</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode">&#9790;</button>
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container">
+        <form class="search-form" onsubmit="event.preventDefault(); alert('Live search works automatically on Blogger using your native search URL.');">
+          <input type="search" placeholder="Search articles, AI guides, tutorials..." />
+          <button class="btn btn-primary" type="submit" style="padding:10px 18px;">Search</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <section class="nb-hero" id="top">
+    <div class="container">
+      <div class="hero-badge">&gt;_ Dark Tech Publication</div>
+      <h1>Build Faster with <span>NeonByte Dark Tech</span> Pro</h1>
+      <p>Modern dark navy technology theme with top page links, 3-column post cards, About section, editable social media icons, SEO schema, and dark/light toggle.</p>
+
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="https://raw.githubusercontent.com/2512927/blogger-templates/main/NeonByte-DarkTech-Theme-Pro-v3.zip">Download Theme (.ZIP) ↓</a>
+        <a class="btn btn-outline" href="#articles">Explore Sample Posts</a>
+      </div>
+
+      <div class="social-strip" aria-label="Social Media Links">
+        <a class="social-pill" href="https://youtube.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          YouTube
+        </a>
+        <a class="social-pill" href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+          Instagram
+        </a>
+        <a class="social-pill" href="https://x.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.9L5.8 22H2.7l7.3-8.4L1 2h6.4l4.4 6.2L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>
+          X / Twitter
+        </a>
+        <a class="social-pill" href="https://t.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg>
+          Telegram
+        </a>
+        <a class="social-pill" href="https://github.com/2512927/blogger-templates" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section" id="articles">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Latest Articles</h2>
+        <span class="section-sub">3-Column Responsive Grid</span>
+      </div>
+
+      <div class="post-grid">
+        <article class="card">
+          <div class="card-thumb thumb-ai">
+            <span class="card-badge">AI &amp; ML</span>
+            <div class="thumb-code">&gt;_ model.run("agent-v3")</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 28, 2026</span><span>•</span><span>By Admin</span></div>
+            <h3 class="card-title"><a href="#articles">How Lightweight AI Workflows Are Transforming Solo Websites</a></h3>
+            <p class="card-snippet">A practical breakdown of fast, low-cost automation tools you can plug into your blog for smarter publishing and SEO.</p>
+            <div class="card-foot">
+              <span style="color:var(--muted);">5 min read</span>
+              <a class="read-more" href="#articles">Read More →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb thumb-dev">
+            <span class="card-badge">Web Dev</span>
+            <div class="thumb-code">&lt;speed score="98" /&gt;</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 26, 2026</span><span>•</span><span>By NeonByte</span></div>
+            <h3 class="card-title"><a href="#articles">Speeding Up Blogger XML Themes Without Heavy Libraries</a></h3>
+            <p class="card-snippet">Learn how native server-rendered post loops, lazy loading, and clean CSS variables eliminate layout shifts.</p>
+            <div class="card-foot">
+              <span style="color:var(--muted);">4 min read</span>
+              <a class="read-more" href="#articles">Read More →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb thumb-sec">
+            <span class="card-badge">Security</span>
+            <div class="thumb-code">https://ssl.verified ✓</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 22, 2026</span><span>•</span><span>By Tech Desk</span></div>
+            <h3 class="card-title"><a href="#articles">Essential SEO &amp; Trust Pages Every New Blog Needs in 2027</a></h3>
+            <p class="card-snippet">Set up About Us, Contact, Privacy Policy, Disclaimer, and clean schema markup to build lasting reader trust.</p>
+            <div class="card-foot">
+              <span style="color:var(--muted);">6 min read</span>
+              <a class="read-more" href="#articles">Read More →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <section class="section" id="about" style="padding-top:12px;">
+    <div class="container">
+      <div class="info-grid">
+        <div class="panel">
+          <h3>About NeonByte Dark Tech</h3>
+          <p>We publish concise, practical guides covering technology, AI tools, web development, and performance optimization. Everything inside this theme—your logo, top page menu, About widget, ad slots, and social media icons—is editable directly from <strong>Blogger Layout</strong>.</p>
+          <div class="chip-list">
+            <span class="chip">Layout v3</span>
+            <span class="chip">Dark/Light Mode</span>
+            <span class="chip">AdSense Slots</span>
+            <span class="chip">SEO Ready</span>
+            <span class="chip">Mobile First</span>
+          </div>
+        </div>
+
+        <div class="panel" id="contact">
+          <h3>Editable From Blogger Layout</h3>
+          <ul class="checklist">
+            <li><strong>Top Menu Pages:</strong> Home, About, Contact, Privacy</li>
+            <li><strong>Header &amp; Logo:</strong> Custom site title or uploaded logo</li>
+            <li><strong>Social Media Links:</strong> YouTube, Instagram, X, Telegram, GitHub</li>
+            <li><strong>Ad Placements:</strong> Header, Feed, Sidebar, Article, Footer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="nb-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>&gt;_ NeonByte Dark Tech</h4>
+          <p style="font-size:14px; color:var(--muted); margin:0;">Modern dark technology Blogger theme built for speed, clean reading, and easy customization without coding.</p>
+        </div>
+        <div>
+          <h4>Important Pages</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#footer">Privacy Policy &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Download &amp; Links</h4>
+          <ul>
+            <li><a href="https://raw.githubusercontent.com/2512927/blogger-templates/main/NeonByte-DarkTech-Theme-Pro-v3.zip">Download NeonByte Pro v3 (.ZIP)</a></li>
+            <li><a href="https://bloggertemplatesr.blogspot.com/">Free Blogger Templates</a></li>
+            <li><a href="https://2512927.github.io/blogger-templates/">All Live Demos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NeonByte Dark Tech — All Rights Reserved.</span>
+        <span>Designed for Free Blogger Templates</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem('nb-demo-theme');
+      if (saved === 'light') root.setAttribute('data-theme', 'light');
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('nb-demo-theme', next);
+      });
+
+      document.getElementById('searchToggle').addEventListener('click', () => {
+        document.getElementById('searchDrawer').classList.toggle('open');
+      });
+
+      document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('nbNav').classList.toggle('open');
+      });
+    })();
+  </script>
+</body>
+</html>
