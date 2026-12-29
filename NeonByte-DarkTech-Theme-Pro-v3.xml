@@ -1,0 +1,1089 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:class='data:blog.languageDirection' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <meta content='#020617' name='theme-color'/>
+
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title/></title>
+  <b:elseif cond='data:view.isPost or data:view.isPage'/>
+    <title><data:blog.pageName/> | <data:blog.title/></title>
+  <b:elseif cond='data:view.isLabelSearch'/>
+    <title><data:view.search.label/> - <data:blog.title/></title>
+  <b:elseif cond='data:view.isSearch'/>
+    <title>Search: <data:view.search.query/> | <data:blog.title/></title>
+  <b:elseif cond='data:view.isError'/>
+    <title>Page Not Found | <data:blog.title/></title>
+  <b:else/>
+    <title><data:blog.pageTitle/></title>
+  </b:if>
+
+  <b:include data='blog' name='all-head-content'/>
+
+  <b:if cond='data:view.isSearch or data:view.isArchive or data:view.isError'>
+    <meta content='noindex, follow' name='robots'/>
+  </b:if>
+
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <meta expr:content='data:blog.pageTitle' property='og:title'/>
+  <b:if cond='data:view.isSingleItem'>
+    <meta content='article' property='og:type'/>
+    <b:if cond='data:view.featuredImage'>
+      <meta expr:content='data:view.featuredImage' property='og:image'/>
+      <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+      <meta content='summary_large_image' name='twitter:card'/>
+    <b:else/>
+      <meta content='summary' name='twitter:card'/>
+    </b:if>
+  <b:else/>
+    <meta content='website' property='og:type'/>
+    <meta content='summary' name='twitter:card'/>
+  </b:if>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description' property='og:description'/>
+    <meta expr:content='data:view.description' name='twitter:description'/>
+  </b:if>
+  <meta expr:content='data:blog.pageTitle' name='twitter:title'/>
+
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function(){
+    try {
+      var t = localStorage.getItem('nb-theme');
+      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch(e) {}
+  })();
+  //]]>
+  </script>
+
+  <b:skin version='1.0.0'><![CDATA[
+/*
+-----------------------------------------------
+Blogger Template Style
+Name:        NeonByte Dark Tech Pro
+Version:     3.0 (Meota-Compatible Upload Structure)
+Layout:      Responsive Dark Tech Publication
+----------------------------------------------- */
+/*
+<!-- Variable definitions -->
+<Variable name="keycolor" description="Main Accent Color" type="color" default="#38bdf8" value="#38bdf8"/>
+<Group description="NeonByte Theme Colors" selector="body">
+  <Variable name="bg.color" description="Background Color" type="color" default="#020617" value="#020617"/>
+  <Variable name="surface.color" description="Card Surface Color" type="color" default="#0f172a" value="#0f172a"/>
+  <Variable name="accent.color" description="Neon Cyan Accent" type="color" default="#38bdf8" value="#38bdf8"/>
+  <Variable name="text.color" description="Primary Text Color" type="color" default="#f8fafc" value="#f8fafc"/>
+</Group>
+*/
+
+/*
+-------------------------------------------------------
+Theme Name:   NeonByte Dark Tech Pro
+Version:      2.0.0
+Layout:       3-Col Grid + Optional Sidebar + Ad Slots
+Designer:     NeonByte Dark Tech
+Features:     Native Blogger Loops, SEO Schema, Dark/Light
+              Toggle, TOC, Related Posts, Comments,
+              Accessible Nav, Layout-Editable Widgets
+-------------------------------------------------------
+*/
+
+:root {
+  --bg: #020617;
+  --bg-elev: #0b1120;
+  --surface: #0f172a;
+  --surface-hover: #131e36;
+  --text: #f8fafc;
+  --text-body: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --neon: #38bdf8;
+  --neon-soft: rgba(56, 189, 248, 0.12);
+  --blue: #3b82f6;
+  --indigo: #818cf8;
+  --header-bg: rgba(2, 6, 23, 0.9);
+  --shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --max-w: 1240px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-elev: #f1f5f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --text: #0f172a;
+  --text-body: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --neon: #0284c7;
+  --neon-soft: rgba(2, 132, 199, 0.1);
+  --blue: #2563eb;
+  --indigo: #4f46e5;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: var(--neon); text-decoration: none; transition: color 0.18s ease, opacity 0.18s ease; }
+a:hover { color: var(--blue); }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; border-radius: 4px; }
+
+.container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 9999;
+  background: var(--neon); color: #020617; font-weight: 700;
+  padding: 10px 16px; border-radius: 8px;
+}
+.skip-link:focus { left: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* Header & Navigation */
+.nb-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nb-header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 68px;
+}
+.nb-brand-area { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nb-brand-area .widget { margin: 0; }
+.nb-brand-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 19px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.02em; white-space: nowrap;
+}
+.nb-brand-link:hover { color: var(--neon); }
+.nb-brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--neon), var(--blue));
+  color: #020617; font-weight: 800; font-size: 14px; flex-shrink: 0;
+}
+.nb-logo-img { max-height: 40px; width: auto; }
+.nb-site-desc { display: none; }
+
+.nb-nav { display: flex; align-items: center; gap: 6px; }
+.nb-nav-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: 4px;
+}
+.nb-nav-list a {
+  display: inline-flex; align-items: center;
+  padding: 8px 12px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; color: var(--muted);
+}
+.nb-nav-list a:hover { background: var(--neon-soft); color: var(--neon); }
+
+.nb-actions { display: flex; align-items: center; gap: 8px; }
+.nb-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); cursor: pointer; font-size: 16px;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.nb-icon-btn:hover { border-color: var(--neon); color: var(--neon); }
+.nb-menu-btn { display: none; }
+
+/* Dropdown Search Panel */
+.nb-search-panel {
+  display: none; padding: 12px 0;
+  border-top: 1px solid var(--border); background: var(--bg-elev);
+}
+.nb-search-panel.open { display: block; }
+.nb-search-form {
+  display: flex; gap: 8px; max-width: 680px; margin: 0 auto;
+}
+.nb-search-input {
+  flex: 1; padding: 11px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--text); font-family: var(--font-sans); font-size: 14.5px;
+}
+.nb-search-input:focus { border-color: var(--neon); outline: none; }
+.nb-search-submit {
+  padding: 11px 20px; border-radius: var(--radius-sm); border: 0;
+  background: linear-gradient(135deg, var(--neon), var(--blue));
+  color: #020617; font-weight: 700; font-size: 14px; cursor: pointer;
+}
+
+/* Advertisement Containers */
+.nb-ad-slot { max-width: var(--max-w); margin: 18px auto; padding: 0 20px; text-align: center; overflow: hidden; }
+.nb-ad-slot .widget { margin: 0 auto; }
+.nb-ad-inline { margin: 22px 0; text-align: center; overflow: hidden; }
+.nb-ad-grid { grid-column: 1 / -1; text-align: center; overflow: hidden; }
+
+/* Hero Section */
+.nb-hero {
+  position: relative; padding: 62px 0 50px; text-align: center;
+  background: radial-gradient(ellipse at top, rgba(56, 189, 248, 0.16), transparent 62%),
+              radial-gradient(ellipse at bottom right, rgba(129, 140, 248, 0.1), transparent 55%);
+  border-bottom: 1px solid var(--border);
+}
+.nb-hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  color: var(--neon); border: 1px solid rgba(56, 189, 248, 0.35);
+  background: var(--neon-soft); padding: 5px 14px; border-radius: 999px;
+  margin-bottom: 16px;
+}
+.nb-hero h1 {
+  margin: 0 auto 14px; max-width: 780px;
+  font-size: clamp(28px, 4.6vw, 48px); line-height: 1.15;
+  font-weight: 800; letter-spacing: -0.025em;
+}
+.nb-hero-desc {
+  margin: 0 auto 26px; max-width: 610px;
+  color: var(--muted); font-size: 16px;
+}
+.nb-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.nb-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; border-radius: var(--radius-sm);
+  font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid transparent;
+}
+.nb-btn-primary {
+  background: linear-gradient(135deg, var(--neon), var(--blue));
+  color: #020617;
+}
+.nb-btn-primary:hover { opacity: 0.92; color: #020617; }
+.nb-btn-outline {
+  background: var(--surface); border-color: var(--border-strong); color: var(--text);
+}
+.nb-btn-outline:hover { border-color: var(--neon); color: var(--neon); }
+
+/* Main Layout */
+.nb-main-wrap { padding: 36px 0 60px; }
+.nb-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
+}
+.nb-section-title {
+  margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.015em;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.nb-section-title::before {
+  content: ''; width: 4px; height: 22px; border-radius: 4px;
+  background: linear-gradient(180deg, var(--neon), var(--blue));
+}
+.nb-section-meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+/* 3-Col Post Grid (Homepage / Index) */
+.nb-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+}
+.nb-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nb-card:hover {
+  transform: translateY(-4px); border-color: var(--neon); box-shadow: var(--shadow);
+}
+.nb-card-thumb-link {
+  position: relative; display: block; aspect-ratio: 16 / 10;
+  overflow: hidden; background: var(--bg-elev);
+}
+.nb-card-thumb {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  transition: transform 0.35s ease;
+}
+.nb-card:hover .nb-card-thumb { transform: scale(1.04); }
+.nb-card-ph {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: var(--neon); font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+}
+.nb-card-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(2, 6, 23, 0.85); color: var(--neon);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: 6px;
+}
+.nb-card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.nb-card-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; max-height: 24px; overflow: hidden; }
+.nb-label-pill {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  color: var(--neon); background: var(--neon-soft);
+  padding: 2px 8px; border-radius: 5px;
+}
+.nb-card-title { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.35; }
+.nb-card-title a { color: var(--text); }
+.nb-card-title a:hover { color: var(--neon); }
+.nb-card-snippet {
+  margin: 0 0 16px; font-size: 13.5px; color: var(--muted); flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.nb-card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted);
+}
+.nb-card-meta-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nb-card-author { color: var(--text-body); font-weight: 500; }
+.nb-read-more { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--neon); white-space: nowrap; }
+
+/* Single Post / Page with Sidebar */
+.nb-content-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start;
+}
+.nb-article {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 34px; box-shadow: var(--shadow);
+}
+.nb-breadcrumb {
+  font-size: 12.5px; color: var(--muted); margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.nb-breadcrumb a { color: var(--muted); }
+.nb-breadcrumb a:hover { color: var(--neon); }
+.nb-article-title {
+  margin: 0 0 14px; font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.22; font-weight: 800; letter-spacing: -0.02em;
+}
+.nb-article-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding-bottom: 18px; margin-bottom: 22px;
+  border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted);
+}
+.nb-article-featured {
+  width: 100%; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); margin-bottom: 24px;
+}
+
+/* Table of Contents */
+.nb-toc {
+  display: none; background: var(--bg-elev); border: 1px solid var(--border);
+  border-left: 3px solid var(--neon); border-radius: var(--radius-sm);
+  padding: 16px 18px; margin: 0 0 24px;
+}
+.nb-toc.visible { display: block; }
+.nb-toc-title {
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+  color: var(--neon); text-transform: uppercase; letter-spacing: 0.05em;
+  margin: 0 0 10px;
+}
+.nb-toc ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.nb-toc li { margin-bottom: 5px; }
+.nb-toc a { color: var(--text-body); }
+.nb-toc a:hover { color: var(--neon); }
+
+/* Post Body Typography */
+.post-body { font-size: 16px; color: var(--text-body); line-height: 1.8; word-wrap: break-word; }
+.post-body h2 { font-size: 24px; color: var(--text); margin: 30px 0 12px; line-height: 1.3; }
+.post-body h3 { font-size: 20px; color: var(--text); margin: 24px 0 10px; line-height: 1.35; }
+.post-body img { border-radius: var(--radius-sm); border: 1px solid var(--border); margin: 18px auto; }
+.post-body blockquote {
+  margin: 22px 0; padding: 14px 20px;
+  border-left: 3px solid var(--neon); background: var(--bg-elev);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text); font-style: italic;
+}
+.post-body code {
+  font-family: var(--font-mono); font-size: 0.88em;
+  background: var(--bg-elev); color: var(--neon);
+  padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border);
+}
+.post-body pre {
+  background: #020617; color: #e2e8f0; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 16px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6;
+}
+.post-body pre code { background: none; border: 0; padding: 0; color: inherit; }
+.post-body table {
+  width: 100%; border-collapse: collapse; margin: 20px 0;
+  font-size: 14px; display: block; overflow-x: auto;
+}
+.post-body th, .post-body td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+.post-body th { background: var(--bg-elev); color: var(--text); }
+
+/* Labels, Share, Author Box, Related */
+.nb-post-labels {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.nb-share-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 20px; padding: 14px 16px; border-radius: var(--radius-sm);
+  background: var(--bg-elev); border: 1px solid var(--border);
+}
+.nb-share-label { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-right: 4px; }
+.nb-share-btn {
+  padding: 6px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); cursor: pointer;
+}
+.nb-share-btn:hover { border-color: var(--neon); color: var(--neon); }
+
+.nb-author-box {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-top: 24px; padding: 18px; border-radius: var(--radius-sm);
+  background: var(--bg-elev); border: 1px solid var(--border);
+}
+.nb-author-avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--neon), var(--indigo));
+  color: #020617; font-weight: 800; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nb-author-info h4 { margin: 0 0 4px; font-size: 15.5px; color: var(--text); }
+.nb-author-info p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+/* Related Posts */
+.nb-related { margin-top: 28px; }
+.nb-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.nb-rel-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); overflow: hidden;
+}
+.nb-rel-card img { width: 100%; height: 110px; object-fit: cover; }
+.nb-rel-card h4 { margin: 0; padding: 10px 12px; font-size: 13.5px; line-height: 1.35; }
+.nb-rel-card h4 a { color: var(--text); }
+
+/* Comments */
+.nb-comments {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 26px 34px; margin-top: 24px;
+}
+.nb-comments h3 { margin-top: 0; }
+
+/* Pagination */
+.blog-pager {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-top: 34px;
+}
+.pager-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 18px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  color: var(--text); font-size: 13.5px; font-weight: 600;
+}
+.pager-btn:hover { border-color: var(--neon); color: var(--neon); }
+
+/* Sidebar */
+.nb-sidebar .widget {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 22px;
+}
+.nb-sidebar .widget > h2,
+.nb-sidebar .widget > h3 {
+  margin: 0 0 14px; font-size: 15px; font-weight: 700;
+  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--text); padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.nb-sidebar ul { list-style: none; margin: 0; padding: 0; }
+.nb-sidebar li { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.nb-sidebar li:last-child { border-bottom: 0; }
+.nb-sidebar .label-size { display: inline-block; margin: 3px 4px 3px 0; }
+.nb-sidebar .label-size a {
+  display: inline-block; padding: 3px 10px; border-radius: 6px;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  font-size: 12px; color: var(--text-body);
+}
+.nb-sidebar .label-size a:hover { border-color: var(--neon); color: var(--neon); }
+
+/* Homepage Optional Sidebar Section */
+.nb-home-widgets { margin-top: 42px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.nb-home-widgets .widget {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+}
+.nb-home-widgets .widget > h2,
+.nb-home-widgets .widget > h3 { margin: 0 0 12px; font-size: 15px; font-family: var(--font-mono); }
+
+/* Error & Empty States */
+.nb-state-box {
+  grid-column: 1 / -1; background: var(--surface);
+  border: 1px dashed var(--border-strong); border-radius: var(--radius);
+  padding: 54px 24px; text-align: center;
+}
+.nb-state-code {
+  font-family: var(--font-mono); font-size: 56px; font-weight: 800;
+  color: var(--neon); margin: 0 0 8px; line-height: 1;
+}
+
+/* Footer */
+.nb-footer {
+  background: var(--bg-elev); border-top: 1px solid var(--border);
+  padding: 48px 0 24px; margin-top: 24px; color: var(--muted);
+}
+.nb-footer-grid {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px;
+  padding-bottom: 30px; border-bottom: 1px solid var(--border);
+}
+.nb-footer h3, .nb-footer h4 { color: var(--text); margin: 0 0 12px; font-size: 15.5px; }
+.nb-footer p { margin: 0; font-size: 13.5px; }
+.nb-footer ul { list-style: none; margin: 0; padding: 0; }
+.nb-footer li { margin-bottom: 8px; font-size: 13.5px; }
+.nb-footer a { color: var(--muted); }
+.nb-footer a:hover { color: var(--neon); }
+.nb-footer-bottom {
+  padding-top: 20px; display: flex; flex-wrap: wrap;
+  justify-content: space-between; gap: 10px; font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nb-content-layout { grid-template-columns: 1fr; }
+  .nb-home-widgets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .nb-menu-btn { display: inline-flex; }
+  .nb-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 20px 18px; box-shadow: var(--shadow);
+  }
+  .nb-nav.open { display: block; }
+  .nb-nav-list { flex-direction: column; align-items: stretch; }
+  .nb-nav-list a { padding: 10px 12px; }
+  .nb-article, .nb-comments { padding: 22px 18px; }
+  .nb-related-grid { grid-template-columns: 1fr; }
+  .nb-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .nb-grid { grid-template-columns: 1fr; }
+  .nb-home-widgets { grid-template-columns: 1fr; }
+  .nb-footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .nb-hero { padding: 42px 0 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+  
+body.view-index .nb-sidebar { display: none; }
+body.view-index .nb-content-layout { grid-template-columns: 1fr; }
+body.view-single .nb-hero,
+body.view-single .nb-home-widgets,
+body.view-single .nb-home-only-ad { display: none; }
+body.view-error .nb-hero,
+body.view-error .nb-sidebar,
+body.view-error .nb-home-widgets,
+body.view-error .nb-home-only-ad { display: none; }
+]]></b:skin>
+<b:template-skin><![CDATA[
+/*------Blogger Layout Editor Styles----------*/
+body#layout { background: #f1f5f9; padding: 16px; }
+body#layout .section { margin: 8px 0; padding: 10px 12px; border: 1px dashed #94a3b8; background: #fff; border-radius: 6px; }
+body#layout .section h4 { margin: 0 0 6px; font-size: 13px; color: #0f172a; }
+body#layout .nb-grid { display: block; }
+body#layout .nb-sidebar { width: auto; }
+]]></b:template-skin>
+
+</head>
+
+<body>
+  <b:class cond='data:view.isMultipleItems' name='view-index'/>
+  <b:class cond='data:view.isSingleItem' name='view-single'/>
+  <b:class cond='data:view.isError' name='view-error'/>
+
+  <a class='skip-link' href='#main-content'>Skip to main content</a>
+
+  <b:section class='nb-ad-slot' id='header-ad' maxwidgets='1' name='Header Advertisement' showaddelement='yes'></b:section>
+
+  <header class='nb-header' role='banner'>
+    <div class='container nb-header-inner'>
+      <div class='nb-brand-area'>
+        <b:section id='header' maxwidgets='1' name='Header Logo &amp; Title' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='NeonByte Dark Tech (Header)' type='Header' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='useImage'>false</b:widget-setting>
+              <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <b:if cond='data:useImage'>
+                <a class='nb-brand-link' expr:href='data:blog.homepageUrl'>
+                  <img class='nb-logo-img' expr:alt='data:title' expr:src='data:sourceUrl'/>
+                </a>
+              <b:else/>
+                <a class='nb-brand-link' expr:href='data:blog.homepageUrl'>
+                  <span class='nb-brand-mark'>&gt;_</span>
+                  <span><data:title/></span>
+                </a>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <nav aria-label='Primary Navigation' class='nb-nav' id='nbNav'>
+        <b:section id='header-nav' maxwidgets='1' name='Header Navigation Menu' showaddelement='yes'>
+          <b:widget id='LinkList1' locked='false' title='Main Menu' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <ul class='nb-nav-list'>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </nav>
+
+      <div class='nb-actions'>
+        <button aria-expanded='false' aria-label='Toggle search' class='nb-icon-btn' id='nbSearchToggle' type='button'>&#128269;</button>
+        <button aria-label='Toggle dark or light mode' class='nb-icon-btn' id='nbThemeToggle' type='button'>&#9790;</button>
+        <button aria-controls='nbNav' aria-expanded='false' aria-label='Toggle navigation menu' class='nb-icon-btn nb-menu-btn' id='nbMenuToggle' type='button'>&#9776;</button>
+      </div>
+    </div>
+
+    <div class='nb-search-panel' id='nbSearchPanel'>
+      <div class='container'>
+        <form class='nb-search-form' expr:action='data:blog.searchUrl' method='get' role='search'>
+          <label class='sr-only' for='nbSearchInput'>Search articles</label>
+          <input class='nb-search-input' id='nbSearchInput' name='q' placeholder='Search articles, guides, and tutorials...' type='search'/>
+          <button class='nb-search-submit' type='submit'>Search</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <b:section class='nb-ad-slot' id='below-header-ad' maxwidgets='1' name='Below Header Advertisement' showaddelement='yes'></b:section>
+
+  <b:if cond='data:view.isHomepage'>
+    <section class='nb-hero'>
+      <div class='container'>
+        <span class='nb-hero-pill'>&gt;_ Dark Tech Publication</span>
+        <h1><data:blog.title/></h1>
+        <p class='nb-hero-desc'>
+          <b:if cond='data:blog.metaDescription'>
+            <data:blog.metaDescription/>
+          <b:else/>
+            Explore modern technology guides, AI insights, software tutorials, and gadget reviews built for fast reading.
+          </b:if>
+        </p>
+        <div class='nb-hero-actions'>
+          <a class='nb-btn nb-btn-primary' href='#main-content'>Explore Articles &#8595;</a>
+          <a class='nb-btn nb-btn-outline' expr:href='data:blog.searchUrl'>Browse Archive</a>
+        </div>
+      </div>
+    </section>
+  </b:if>
+
+  <div class='nb-home-only-ad'>
+    <b:section class='nb-ad-slot' id='home-top-ad' maxwidgets='1' name='Homepage Advertisement' showaddelement='yes'></b:section>
+  </div>
+
+  <main class='nb-main-wrap' id='main-content' role='main'>
+    <div class='container'>
+
+      <b:if cond='data:view.isError'>
+        <div class='nb-state-box'>
+          <p class='nb-state-code'>404</p>
+          <h1>Page Not Found</h1>
+          <p style='color:var(--muted);margin-bottom:22px;'>The page you are looking for may have been moved or deleted.</p>
+          <a class='nb-btn nb-btn-primary' expr:href='data:blog.homepageUrl'>Back to Homepage</a>
+        </div>
+      </b:if>
+
+      <b:if cond='data:view.isMultipleItems'>
+        <div class='nb-section-head'>
+          <b:if cond='data:view.isLabelSearch'>
+            <h2 class='nb-section-title'><data:view.search.label/></h2>
+            <span class='nb-section-meta'>Category archive</span>
+          <b:elseif cond='data:view.isSearch'/>
+            <h2 class='nb-section-title'>Search: &quot;<data:view.search.query/>&quot;</h2>
+            <span class='nb-section-meta'>Search results</span>
+          <b:elseif cond='data:view.isArchive'/>
+            <h2 class='nb-section-title'><data:blog.pageName/></h2>
+            <span class='nb-section-meta'>Archive</span>
+          <b:else/>
+            <h2 class='nb-section-title'>Latest Articles</h2>
+            <span class='nb-section-meta'>NeonByte Dark Tech</span>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='nb-content-layout'>
+        <div>
+          <b:section id='main' maxwidgets='1' name='Main Blog Posts' showaddelement='no'>
+            <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+              <b:widget-setting name='showAuthor'>true</b:widget-setting>
+              <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+            </b:widget-settings>
+              <b:includable id='main'>
+
+                <b:if cond='data:view.isSingleItem'>
+                  <b:loop values='data:posts' var='post'>
+                    <b:include data='post' name='nbSinglePost'/>
+                  </b:loop>
+                <b:elseif cond='data:view.isMultipleItems'/>
+                  <b:if cond='data:posts.empty'>
+                    <div class='nb-state-box'>
+                      <h3>No articles found</h3>
+                      <p style='color:var(--muted);'>Try another keyword or browse our latest posts on the homepage.</p>
+                      <a class='nb-btn nb-btn-outline' expr:href='data:blog.homepageUrl'>View All Posts</a>
+                    </div>
+                  <b:else/>
+                    <div class='nb-grid'>
+                      <b:loop values='data:posts' var='post'>
+                        <article class='nb-card'>
+                          <a class='nb-card-thumb-link' expr:href='data:post.url'>
+                            <b:if cond='data:post.featuredImage'>
+                              <img class='nb-card-thumb' expr:alt='data:post.title' expr:src='data:post.featuredImage' height='250' loading='lazy' width='400'/>
+                            <b:else/>
+                              <div class='nb-card-ph'>&lt;TECH /&gt;</div>
+                            </b:if>
+                            <b:if cond='data:post.labels and data:post.labels.first'>
+                              <span class='nb-card-badge'><data:post.labels.first.name/></span>
+                            </b:if>
+                          </a>
+
+                          <div class='nb-card-body'>
+                            <b:if cond='data:post.labels'>
+                              <div class='nb-card-labels'>
+                                <b:loop index='li' values='data:post.labels' var='label'>
+                                  <b:if cond='data:li &lt; 2'>
+                                    <a class='nb-label-pill' expr:href='data:label.url'><data:label.name/></a>
+                                  </b:if>
+                                </b:loop>
+                              </div>
+                            </b:if>
+
+                            <h3 class='nb-card-title'>
+                              <a expr:href='data:post.url'><data:post.title/></a>
+                            </h3>
+
+                            <p class='nb-card-snippet'><data:post.snippets.short/></p>
+
+                            <div class='nb-card-foot'>
+                              <div class='nb-card-meta-info'>
+                                <b:if cond='data:post.author.name'>
+                                  <span class='nb-card-author'><data:post.author.name/></span>
+                                </b:if>
+                                <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                              </div>
+                              <a class='nb-read-more' expr:href='data:post.url'>Read &#8594;</a>
+                            </div>
+                          </div>
+                        </article>
+                      </b:loop>
+                    </div>
+
+                    <nav aria-label='Pagination' class='blog-pager' id='blog-pager'>
+                      <b:if cond='data:newerPageUrl'>
+                        <a class='pager-btn' expr:href='data:newerPageUrl'>&#8592; Newer Posts</a>
+                      <b:else/>
+                        <span></span>
+                      </b:if>
+                      <b:if cond='data:olderPageUrl'>
+                        <a class='pager-btn' expr:href='data:olderPageUrl'>Older Posts &#8594;</a>
+                      </b:if>
+                    </nav>
+                  </b:if>
+                </b:if>
+
+              </b:includable>
+
+              <b:includable id='nbSinglePost' var='post'>
+                <article class='nb-article'>
+                  <nav aria-label='Breadcrumb' class='nb-breadcrumb'>
+                    <a expr:href='data:blog.homepageUrl'>Home</a>
+                    <span>&#187;</span>
+                    <b:if cond='data:post.labels and data:post.labels.first'>
+                      <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                      <span>&#187;</span>
+                    </b:if>
+                    <span><data:post.title/></span>
+                  </nav>
+
+                  <h1 class='nb-article-title'><data:post.title/></h1>
+
+                  <b:if cond='data:view.isPost'>
+                    <div class='nb-article-meta'>
+                      <b:if cond='data:post.author.name'>
+                        <span>By <strong><data:post.author.name/></strong></span>
+                      </b:if>
+                      <span>Published: <time expr:datetime='data:post.date.iso8601'><data:post.date/></time></span>
+                    </div>
+                  </b:if>
+
+                  <b:if cond='data:view.isPost and data:post.featuredImage'>
+                    <img class='nb-article-featured' expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+                  </b:if>
+
+                  <b:if cond='data:view.isPost'>
+                    <div class='nb-toc' id='nbToc'>
+                      <div class='nb-toc-title'>Table of Contents</div>
+                      <ul id='nbTocList'></ul>
+                    </div>
+                  </b:if>
+
+                  <div class='post-body' id='nbPostBody'>
+                    <data:post.body/>
+                  </div>
+
+                  <b:if cond='data:view.isPost'>
+                    <b:if cond='data:post.labels'>
+                      <div class='nb-post-labels'>
+                        <strong>Tags:</strong>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='nb-label-pill' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+
+                    <div class='nb-share-bar'>
+                      <span class='nb-share-label'>Share:</span>
+                      <a class='nb-share-btn' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+                      <a class='nb-share-btn' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>Facebook</a>
+                      <a class='nb-share-btn' expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+                      <button class='nb-share-btn' expr:data-url='data:post.url.canonical' id='nbCopyLink' type='button'>Copy Link</button>
+                    </div>
+
+                    <b:if cond='data:post.author.name'>
+                      <div class='nb-author-box'>
+                        <div class='nb-author-avatar'>NB</div>
+                        <div class='nb-author-info'>
+                          <h4><data:post.author.name/></h4>
+                          <p>Writing practical technology guides, theme breakdowns, and tutorials at <data:blog.title/>.</p>
+                        </div>
+                      </div>
+                    </b:if>
+                  </b:if>
+                </article>
+
+                <b:if cond='data:view.isPost and data:post.labels and data:post.labels.first'>
+                  <section class='nb-related' expr:data-current='data:post.url.canonical' expr:data-label='data:post.labels.first.name' id='nbRelatedSection'>
+                    <h3 class='nb-section-title' style='margin-bottom:14px;'>Related Articles</h3>
+                    <div class='nb-related-grid' id='nbRelatedGrid'></div>
+                  </section>
+                </b:if>
+
+                <b:if cond='data:view.isPost'>
+                  <nav aria-label='Post navigation' class='blog-pager'>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='pager-btn' expr:href='data:newerPageUrl'>&#8592; Newer Post</a>
+                    <b:else/>
+                      <span></span>
+                    </b:if>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='pager-btn' expr:href='data:olderPageUrl'>Older Post &#8594;</a>
+                    </b:if>
+                  </nav>
+                </b:if>
+
+                <b:if cond='data:view.isPost and data:post.allowComments'>
+                  <section class='nb-comments' id='comments'>
+                    <h3>Comments</h3>
+                    <b:if cond='data:post.commentFormIframeSrc'>
+                      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='260' id='comment-editor' name='comment-editor' title='Post comments' width='100%'/>
+                    </b:if>
+                  </section>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+
+          <b:section class='nb-ad-inline' id='below-article-ad' maxwidgets='1' name='Below Content Advertisement' showaddelement='yes'></b:section>
+        </div>
+
+        <aside aria-label='Sidebar' class='nb-sidebar'>
+          <b:section id='sidebar-ad' maxwidgets='1' name='Sidebar Advertisement' showaddelement='yes'></b:section>
+          <b:section id='sidebar' maxwidgets='6' name='Sidebar Widgets' showaddelement='yes'></b:section>
+        </aside>
+      </div>
+
+      <b:section class='nb-home-widgets' id='home-widgets' maxwidgets='3' name='Homepage Widgets &amp; Between-Feed Ad' showaddelement='yes'></b:section>
+
+    </div>
+  </main>
+
+  <b:section class='nb-ad-slot' id='footer-ad' maxwidgets='1' name='Footer Advertisement' showaddelement='yes'></b:section>
+
+  <footer class='nb-footer' role='contentinfo'>
+    <div class='container'>
+      <div class='nb-footer-grid'>
+        <div>
+          <h4>&gt;_ <data:blog.title/></h4>
+          <p>Modern technology insights, practical guides, and curated resources built for speed, clarity, and accessibility.</p>
+        </div>
+
+        <b:section id='footer-links-1' maxwidgets='1' name='Footer Links Column 1' showaddelement='yes'>
+          <b:widget id='LinkList2' locked='false' title='Important Pages' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <h4><data:title/></h4>
+              <ul>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <b:section id='footer-links-2' maxwidgets='1' name='Footer Social &amp; Links' showaddelement='yes'>
+          <b:widget id='LinkList3' locked='false' title='Connect' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <h4><data:title/></h4>
+              <ul>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <div class='nb-footer-bottom'>
+        <span>&#169; <span id='nbYear'>2026</span> <data:blog.title/>. All Rights Reserved.</span>
+        <span>NeonByte Dark Tech Theme</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    var yearEl = document.getElementById('nbYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    var menuBtn = document.getElementById('nbMenuToggle');
+    var nav = document.getElementById('nbNav');
+    if (menuBtn && nav) {
+      menuBtn.addEventListener('click', function() {
+        var open = nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    // Search drawer toggle
+    var searchBtn = document.getElementById('nbSearchToggle');
+    var searchPanel = document.getElementById('nbSearchPanel');
+    var searchInput = document.getElementById('nbSearchInput');
+    if (searchBtn && searchPanel) {
+      searchBtn.addEventListener('click', function() {
+        var open = searchPanel.classList.toggle('open');
+        searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && searchInput) searchInput.focus();
+      });
+    }
+
+    // Dark / Light mode toggle
+    var themeBtn = document.getElementById('nbThemeToggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function() {
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('nb-theme', 'dark'); } catch(e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          try { localStorage.setItem('nb-theme', 'light'); } catch(e) {}
+        }
+      });
+    }
+
+    // Copy link button
+    var copyBtn = document.getElementById('nbCopyLink');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        var url = copyBtn.getAttribute('data-url') || window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function() {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function() { copyBtn.textContent = 'Copy Link'; }, 1800);
+          }).catch(function() {});
+        }
+      });
+    }
+
+    // Auto Table of Contents for articles with >= 2 headings
+    var postBody = document.getElementById('nbPostBody');
+    var tocBox = document.getElementById('nbToc');
+    var tocList = document.getElementById('nbTocList');
+    if (postBody && tocBox && tocList) {
+      var heads = postBody.querySelectorAll('h2, h3');
+      if (heads.length >= 2) {
+        heads.forEach(function(h, idx) {
+          if (!h.id) h.id = 'sec-' + idx;
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          if (h.tagName === 'H3') li.style.marginLeft = '14px';
+          li.appendChild(a);
+          tocList.appendChild(li);
+        });
+        tocBox.classList.add('visible');
+      }
+    }
+
+    // Related Posts (optional same-origin Blogger feed enhancement)
+    var relSec = document.getElementById('nbRelatedSection');
+    var relGrid = document.getElementById('nbRelatedGrid');
+    if (relSec && relGrid) {
+      var label = relSec.getAttribute('data-label');
+      var curUrl = relSec.getAttribute('data-current') || '';
+      if (label) {
+        fetch('/feeds/posts/default/-/' + encodeURIComponent(label) + '?alt=json&max-results=4')
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            var entries = (data && data.feed && data.feed.entry) || [];
+            var count = 0;
+            var html = '';
+            for (var i = 0; i < entries.length && count < 3; i++) {
+              var e = entries[i];
+              var href = '#';
+              (e.link || []).forEach(function(l) { if (l.rel === 'alternate') href = l.href; });
+              if (href === curUrl) continue;
+              var title = (e.title && e.title.$t) || '';
+              var img = (e.media$thumbnail && e.media$thumbnail.url)
+                ? e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/s400/')
+                : '';
+              var escTitle = title.replace(/[&<>"']/g, function(c) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+              });
+              html += '<article class="nb-rel-card">';
+              if (img) html += '<a href="' + href + '"><img src="' + img + '" alt="' + escTitle + '" loading="lazy"/></a>';
+              html += '<h4><a href="' + href + '">' + escTitle + '</a></h4></article>';
+              count++;
+            }
+            if (html) relGrid.innerHTML = html;
+            else relSec.style.display = 'none';
+          })
+          .catch(function() { relSec.style.display = 'none'; });
+      }
+    }
+  })();
+  //]]>
+  </script>
+</body>
+</html>
