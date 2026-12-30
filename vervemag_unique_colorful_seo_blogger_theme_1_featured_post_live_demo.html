@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>VerveMag — Unique Colorful SEO Blogger Theme (1 Featured Post) | Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f8faf9; color: #0f172a; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Deep Teal Top Bar + 5 Colorful Social Icons */
+    .topbar { background: #042f2e; color: #ccfbf1; padding: 6px 0; font-size: 12px; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .soc-bar { display: flex; align-items: center; gap: 7px; }
+    .soc { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+    .soc svg { width: 12px; height: 12px; fill: #ffffff; }
+    .yt { background: #ff0000; } .ig { background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af); }
+    .fb { background: #1877f2; } .tg { background: #0088cc; } .wa { background: #25d366; }
+
+    /* Crisp White Header + Teal-to-Amber Brand Badge */
+    .header { position: sticky; top: 0; z-index: 50; background: #ffffff; border-bottom: 2px solid #0d9488; box-shadow: 0 2px 12px rgba(4,47,46,.08); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; flex-wrap: wrap; padding: 6px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; color: #042f2e; letter-spacing: -.02em; }
+    .mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg,#0d9488,#f59e0b); color: #fff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; }
+    .nav a { color: #042f2e; font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 6px; }
+    .nav a:hover { background: #ccfbf1; color: #0f766e; }
+
+    /* Horizontal Top Pages Bar */
+    .pages-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 7px 0; }
+    .pages-list { display: flex; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .pages-list a { color: #0f172a; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 5px; display: inline-block; }
+    .pages-list a:hover { background: #fef3c7; color: #b45309; }
+
+    /* === EXACT 1 FULL-WIDTH FEATURED POST === */
+    .feat-wrap { padding: 24px 0 8px; }
+    .feat-card { display: flex; align-items: flex-end; min-height: 290px; padding: 32px; border-radius: 16px; background: linear-gradient(125deg, #042f2e 0%, #0f766e 55%, #d97706 100%); color: #ffffff; box-shadow: 0 12px 32px rgba(4,47,46,.18); }
+    .feat-content { max-width: 680px; }
+    .feat-badge { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .feat-card h1 { margin: 0 0 10px; font-size: clamp(22px, 3.4vw, 32px); font-weight: 800; line-height: 1.24; }
+    .feat-card p { margin: 0 0 16px; color: #e2e8f0; font-size: 14.5px; }
+    .feat-btn { display: inline-block; background: #ffffff; color: #042f2e; font-size: 13px; font-weight: 700; padding: 9px 18px; border-radius: 8px; }
+
+    /* Main 2-Column Layout + Sticky Right Sidebar */
+    .main-wrap { padding: 26px 0 48px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+    .sec-head { border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 20px; }
+    .sec-title { display: inline-block; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; border-left: 4px solid #f59e0b; padding-left: 12px; color: #042f2e; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; padding-bottom: 16px; box-shadow: 0 2px 10px rgba(4,47,46,.05); transition: transform .18s, box-shadow .18s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(13,148,136,.12); }
+    .thumb { position: relative; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+    .t1 { background: linear-gradient(135deg,#0d9488,#0f766e); }
+    .t2 { background: linear-gradient(135deg,#f59e0b,#ea580c); }
+    .t3 { background: linear-gradient(135deg,#0284c7,#0d9488); }
+    .t4 { background: linear-gradient(135deg,#e11d48,#f59e0b); }
+    .badge { position: absolute; top: 10px; left: 10px; background: #0d9488; color: #fff; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .b-amber { background: #d97706; }
+    .card-body { padding: 16px 16px 0; }
+    .card h2 { margin: 0 0 8px; font-size: 17.5px; font-weight: 700; line-height: 1.35; color: #0f172a; }
+    .card h2 a:hover { color: #0d9488; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: #475569; }
+    .card-foot { padding: 0 16px; font-size: 12.5px; color: #64748b; display: flex; justify-content: space-between; }
+    .read-more { color: #0d9488; font-weight: 700; }
+
+    /* Sticky Right Sidebar */
+    aside { position: sticky; top: 76px; align-self: start; }
+    .sb-box { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #0d9488; border-radius: 14px; padding: 18px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(4,47,46,.05); }
+    .sb-box h3 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #f0fdfa; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #042f2e; }
+    .sb-item { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid #f1f5f9; align-items: start; }
+    .sb-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sb-thumb { width: 74px; height: 52px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 700; }
+    .sb-title { font-size: 13px; font-weight: 600; line-height: 1.35; color: #0f172a; }
+    .pill { display: inline-block; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 4px 11px; margin: 0 5px 6px 0; border: 1px solid; }
+    .p-teal { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .p-amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
+    /* 3-Column Black Footer */
+    .footer { background: #09090b; color: #fafafa; padding: 38px 0 22px; border-top: 4px solid #f59e0b; }
+    .f-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-bottom: 24px; border-bottom: 1px solid #27272a; }
+    .footer h4 { margin: 0 0 12px; color: #ffffff; font-size: 15px; }
+    .footer p { margin: 0; font-size: 13.5px; color: #d4d4d8; line-height: 1.65; }
+    .footer ul { list-style: none; margin: 0; padding: 0; }
+    .footer li { margin-bottom: 8px; font-size: 13.5px; color: #d4d4d8; }
+    .footer a:hover { color: #2dd4bf; }
+    .f-bottom { padding-top: 16px; font-size: 12.5px; color: #a1a1aa; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } aside { position: static; } }
+    @media (max-width: 620px) {
+      .feat-card { min-height: 220px; padding: 20px; }
+      .feat-card p { display: none; }
+      .grid, .f-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>VerveMag &#8212; Stylish Colorful SEO Theme</span>
+      <div class="soc-bar">
+        <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+        <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+        <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+        <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+        <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="mark">VM</span> VerveMag</a>
+      <nav class="nav">
+        <a href="#top">Home</a>
+        <a href="#posts">Guides</a>
+        <a href="#posts">Tech</a>
+        <a href="#posts">Lifestyle</a>
+        <a href="#footer">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="pages-bar">
+    <div class="container">
+      <ul class="pages-list">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#footer">About Us</a></li>
+        <li><a href="#footer">Privacy Policy</a></li>
+        <li><a href="#footer">Terms &amp; Conditions</a></li>
+        <li><a href="#footer">Disclaimer</a></li>
+        <li><a href="#footer">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1 Full-Width Featured Post Hero -->
+  <section class="feat-wrap">
+    <div class="container">
+      <a class="feat-card" href="#posts">
+        <div class="feat-content">
+          <span class="feat-badge">Featured Story &middot; Dec 30, 2026</span>
+          <h1>Build a Fast, Stylish &amp; SEO-Friendly Blog That Ranks in 2026</h1>
+          <p>Discover how clean layout hierarchy, compressed images, and crisp typography boost both reader engagement and search performance on mobile and desktop.</p>
+          <span class="feat-btn">Read Full Story &#8594;</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <main class="main-wrap" id="posts">
+    <div class="container layout">
+      <div>
+        <div class="sec-head"><span class="sec-title">Latest Articles</span></div>
+        <div class="grid">
+          <article class="card">
+            <div class="thumb t1">Tech Guide<span class="badge">Technology</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">Top Budget Smartphones for Blogging &amp; Content Creation</a></h2>
+              <p>Smooth cameras, all-day battery life, and fast editing performance on a sensible budget.</p>
+            </div>
+            <div class="card-foot"><span>Dec 29, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+
+          <article class="card">
+            <div class="thumb t2">SEO Tips<span class="badge b-amber">Blogging</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">Image Sizing Rules That Keep Your Website Super Fast</a></h2>
+              <p>Why 4:3 cropped JPG and WebP thumbnails improve both layout polish and Core Web Vitals.</p>
+            </div>
+            <div class="card-foot"><span>Dec 28, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+
+          <article class="card">
+            <div class="thumb t3">Growth<span class="badge">AdSense</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">Essential Trust Pages Every Professional Blog Needs</a></h2>
+              <p>Build instant credibility with clear About, Contact, Privacy Policy, and Disclaimer pages.</p>
+            </div>
+            <div class="card-foot"><span>Dec 27, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+
+          <article class="card">
+            <div class="thumb t4">Design<span class="badge b-amber">Style</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">Warm Amber &amp; Teal: Designing Memorable Editorial Sites</a></h2>
+              <p>Stand out from generic blue templates using balanced, high-contrast color accents.</p>
+            </div>
+            <div class="card-foot"><span>Dec 26, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+        </div>
+      </div>
+
+      <aside aria-label="Sidebar">
+        <div class="sb-box">
+          <h3>Popular Posts</h3>
+          <div class="sb-item">
+            <div class="sb-thumb t1">SEO</div>
+            <a class="sb-title" href="#posts">Build a Fast &amp; SEO-Friendly Blog in 2026</a>
+          </div>
+          <div class="sb-item">
+            <div class="sb-thumb t2">IMG</div>
+            <a class="sb-title" href="#posts">Image Sizing Rules for Fast Websites</a>
+          </div>
+          <div class="sb-item">
+            <div class="sb-thumb t3">ADS</div>
+            <a class="sb-title" href="#posts">Essential Trust Pages Checklist</a>
+          </div>
+        </div>
+
+        <div class="sb-box">
+          <h3>Categories</h3>
+          <div>
+            <a class="pill p-teal" href="#posts">SEO Guide</a>
+            <a class="pill p-amber" href="#posts">Blogging</a>
+            <a class="pill p-teal" href="#posts">Technology</a>
+            <a class="pill p-amber" href="#posts">Design</a>
+            <a class="pill p-teal" href="#posts">Tutorials</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <h4>About VerveMag</h4>
+          <p>A unique, stylish, colorful, and SEO-friendly Blogger template with 1 full-width Featured Story, sticky right sidebar, and 3-column black footer.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#posts">About Us</a></li>
+            <li><a href="#posts">Privacy Policy</a></li>
+            <li><a href="#posts">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="soc-bar" style="margin-top:8px;">
+            <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+            <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+            <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+            <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+            <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>&#169; 2026 VerveMag &#8212; Free Blogger Templates</span>
+        <span>1 Featured Post &middot; Teal &amp; Amber SEO Theme</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
