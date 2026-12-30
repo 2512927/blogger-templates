@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>PrismPress — Colorful SEO-Friendly Blogger Template | Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #fafafa; color: #18181b; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Deep Plum Top Bar with 5 Colorful Social Icons */
+    .topbar { background: #1e1b4b; color: #f5f3ff; padding: 6px 0; font-size: 12px; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .soc-bar { display: flex; align-items: center; gap: 7px; }
+    .soc { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+    .soc svg { width: 12px; height: 12px; fill: #ffffff; }
+    .yt { background: #ff0000; } .ig { background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af); }
+    .fb { background: #1877f2; } .tg { background: #0088cc; } .wa { background: #25d366; }
+
+    /* Clean White Header + Sunset Gradient Brand Badge */
+    .header { position: sticky; top: 0; z-index: 50; background: #ffffff; box-shadow: 0 2px 10px rgba(30,27,75,.06); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; flex-wrap: wrap; padding: 6px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #18181b; letter-spacing: -.02em; }
+    .mark { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#f43f5e,#f97316,#7c3aed); color: #fff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; }
+    .nav a { color: #18181b; font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 6px; }
+    .nav a:hover { background: #f5f3ff; color: #7c3aed; }
+    .rainbow { height: 4px; width: 100%; background: linear-gradient(90deg, #f43f5e 0%, #f97316 25%, #eab308 45%, #10b981 65%, #0ea5e9 82%, #7c3aed 100%); }
+
+    /* Horizontal Top Pages Bar */
+    .pages-bar { background: #ffffff; border-bottom: 1px solid #e4e4e7; padding: 7px 0; }
+    .pages-list { display: flex; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .pages-list a { color: #27272a; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 5px; display: inline-block; }
+    .pages-list a:hover { background: #f5f3ff; color: #7c3aed; }
+
+    /* Main 2-Column Layout + Sticky Right Sidebar */
+    .main-wrap { padding: 28px 0 46px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+    .sec-head { border-bottom: 2px solid #e4e4e7; padding-bottom: 10px; margin-bottom: 20px; }
+    .sec-title { display: inline-block; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; border-left: 4px solid #ec4899; padding-left: 12px; color: #18181b; }
+
+    /* Colorful Accent Card Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 1px solid #e4e4e7; border-top: 4px solid #f43f5e; border-radius: 12px; overflow: hidden; padding-bottom: 16px; box-shadow: 0 2px 8px rgba(24,24,27,.04); transition: transform .18s, box-shadow .18s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(124,58,237,.10); }
+    .c2 { border-top-color: #f97316; } .c3 { border-top-color: #10b981; }
+    .c4 { border-top-color: #0ea5e9; } .c5 { border-top-color: #7c3aed; } .c6 { border-top-color: #ec4899; }
+    .thumb { position: relative; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+    .t1 { background: linear-gradient(135deg,#f43f5e,#f97316); }
+    .t2 { background: linear-gradient(135deg,#f97316,#eab308); }
+    .t3 { background: linear-gradient(135deg,#10b981,#0ea5e9); }
+    .t4 { background: linear-gradient(135deg,#0ea5e9,#6366f1); }
+    .t5 { background: linear-gradient(135deg,#7c3aed,#ec4899); }
+    .t6 { background: linear-gradient(135deg,#ec4899,#f43f5e); }
+    .badge { position: absolute; top: 10px; left: 10px; background: rgba(24,24,27,.82); color: #fff; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px; }
+    .card-body { padding: 16px 16px 0; }
+    .card h2 { margin: 0 0 8px; font-size: 17.5px; font-weight: 700; line-height: 1.35; color: #18181b; }
+    .card h2 a:hover { color: #7c3aed; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: #52525b; }
+    .card-foot { padding: 0 16px; font-size: 12.5px; color: #71717a; display: flex; justify-content: space-between; }
+    .read-more { color: #7c3aed; font-weight: 700; }
+
+    /* Sticky Right Sidebar */
+    aside { position: sticky; top: 82px; align-self: start; }
+    .sb-box { background: #fff; border: 1px solid #e4e4e7; border-top: 4px solid #7c3aed; border-radius: 12px; padding: 18px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(24,24,27,.04); }
+    .sb-box h3 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #f4f4f5; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #18181b; }
+    .sb-item { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid #f4f4f5; align-items: start; }
+    .sb-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sb-thumb { width: 74px; height: 52px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 700; }
+    .sb-title { font-size: 13px; font-weight: 600; line-height: 1.35; color: #18181b; }
+    .pill { display: inline-block; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 4px 11px; margin: 0 5px 6px 0; border: 1px solid; }
+    .p1 { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .p2 { background: #fff1f2; color: #e11d48; border-color: #fecdd3; }
+    .p3 { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+    .p4 { background: #f0f9ff; color: #0284c7; border-color: #bae6fd; }
+    .p5 { background: #fff7ed; color: #ea580c; border-color: #fed7aa; }
+
+    /* 3-Column Black Footer */
+    .footer { background: #09090b; color: #fafafa; padding: 38px 0 22px; border-top: 4px solid #7c3aed; }
+    .f-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-bottom: 24px; border-bottom: 1px solid #27272a; }
+    .footer h4 { margin: 0 0 12px; color: #ffffff; font-size: 15px; }
+    .footer p { margin: 0; font-size: 13.5px; color: #d4d4d8; line-height: 1.65; }
+    .footer ul { list-style: none; margin: 0; padding: 0; }
+    .footer li { margin-bottom: 8px; font-size: 13.5px; color: #d4d4d8; }
+    .footer a:hover { color: #f472b6; }
+    .f-bottom { padding-top: 16px; font-size: 12.5px; color: #a1a1aa; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } aside { position: static; } }
+    @media (max-width: 620px) { .grid, .f-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>PrismPress &#8212; Original Colorful SEO Theme</span>
+      <div class="soc-bar">
+        <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+        <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+        <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+        <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+        <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="mark">PP</span> PrismPress</a>
+      <nav class="nav">
+        <a href="#top">Home</a>
+        <a href="#posts">Guides</a>
+        <a href="#posts">Tech</a>
+        <a href="#posts">Lifestyle</a>
+        <a href="#footer">Contact</a>
+      </nav>
+    </div>
+    <div class="rainbow"></div>
+  </header>
+
+  <div class="pages-bar">
+    <div class="container">
+      <ul class="pages-list">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#footer">About Us</a></li>
+        <li><a href="#footer">Privacy Policy</a></li>
+        <li><a href="#footer">Terms &amp; Conditions</a></li>
+        <li><a href="#footer">Disclaimer</a></li>
+        <li><a href="#footer">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="main-wrap" id="posts">
+    <div class="container layout">
+      <div>
+        <div class="sec-head"><span class="sec-title">Latest Articles</span></div>
+        <div class="grid">
+          <article class="card">
+            <div class="thumb t1">SEO Tips<span class="badge">SEO Guide</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">How to Optimize Blogger Posts for Fast Google Ranking</a></h2>
+              <p>Simple heading structure, fast thumbnails, and clean meta descriptions for organic traffic.</p>
+            </div>
+            <div class="card-foot"><span>Dec 30, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+
+          <article class="card c2">
+            <div class="thumb t2">Tech Tools<span class="badge">Technology</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">Best Free Productivity Apps for Creators in 2026</a></h2>
+              <p>Lightweight writing, note-taking, and design tools that work smoothly on mobile.</p>
+            </div>
+            <div class="card-foot"><span>Dec 29, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+
+          <article class="card c3">
+            <div class="thumb t3">Growth<span class="badge">Blogging</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">AdSense Readiness Checklist for Every New Website</a></h2>
+              <p>Essential pages, navigation clarity, and Core Web Vitals checks before you apply.</p>
+            </div>
+            <div class="card-foot"><span>Dec 28, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+
+          <article class="card c4">
+            <div class="thumb t4">Design<span class="badge">Tutorial</span></div>
+            <div class="card-body">
+              <h2><a href="#posts">Choosing Colorful Palettes That Still Feel Easy to Read</a></h2>
+              <p>Balance vibrant accent borders with calm white cards and high-contrast text.</p>
+            </div>
+            <div class="card-foot"><span>Dec 27, 2026</span><span class="read-more">Read &#8594;</span></div>
+          </article>
+        </div>
+      </div>
+
+      <aside aria-label="Sidebar">
+        <div class="sb-box">
+          <h3>Popular Posts</h3>
+          <div class="sb-item">
+            <div class="sb-thumb t1">SEO</div>
+            <a class="sb-title" href="#posts">Optimize Blogger Posts for Fast Ranking</a>
+          </div>
+          <div class="sb-item">
+            <div class="sb-thumb t3">ADS</div>
+            <a class="sb-title" href="#posts">AdSense Readiness Checklist 2026</a>
+          </div>
+          <div class="sb-item">
+            <div class="sb-thumb t5">UI</div>
+            <a class="sb-title" href="#posts">Colorful Palettes That Feel Calm</a>
+          </div>
+        </div>
+
+        <div class="sb-box">
+          <h3>Categories</h3>
+          <div>
+            <a class="pill p1" href="#posts">SEO Guide</a>
+            <a class="pill p2" href="#posts">Technology</a>
+            <a class="pill p3" href="#posts">Blogging</a>
+            <a class="pill p4" href="#posts">Tutorials</a>
+            <a class="pill p5" href="#posts">Design</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <h4>About PrismPress</h4>
+          <p>An original, copyright-free, colorful Blogger template designed for fast loading, clean SEO structure, and effortless Layout customization.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#posts">About Us</a></li>
+            <li><a href="#posts">Privacy Policy</a></li>
+            <li><a href="#posts">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="soc-bar" style="margin-top:8px;">
+            <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+            <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+            <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+            <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+            <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>&#169; 2026 PrismPress &#8212; Free Blogger Templates</span>
+        <span>Original &middot; Colorful &middot; SEO Friendly</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
