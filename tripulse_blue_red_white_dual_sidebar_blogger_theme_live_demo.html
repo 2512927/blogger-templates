@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>TriPulse — Blue, Red &amp; White Dual-Sidebar Blogger Theme | Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Blue-Red Split Top Bar + 5 Colorful Social Icons */
+    .topbar { background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 55%, #dc2626 100%); color: #ffffff; padding: 6px 0; font-size: 12px; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .soc-bar { display: flex; align-items: center; gap: 7px; }
+    .soc { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+    .soc svg { width: 12px; height: 12px; fill: #ffffff; }
+    .yt { background: #ff0000; } .ig { background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af); }
+    .fb { background: #1877f2; } .tg { background: #0088cc; } .wa { background: #25d366; }
+
+    /* Clean White Header + Blue/Red Badge */
+    .header { position: sticky; top: 0; z-index: 50; background: #ffffff; border-bottom: 3px solid #1d4ed8; box-shadow: 0 2px 10px rgba(15,23,42,.06); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; flex-wrap: wrap; padding: 6px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; color: #0f172a; letter-spacing: -.02em; }
+    .mark { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg,#1d4ed8,#dc2626); color: #fff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; }
+    .nav a { color: #1d4ed8; font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 6px; }
+    .nav a:hover { background: #fee2e2; color: #dc2626; }
+
+    /* Horizontal Top Pages Bar */
+    .pages-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 7px 0; }
+    .pages-list { display: flex; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .pages-list a { color: #0f172a; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 5px; display: inline-block; }
+    .pages-list a:hover { background: #eff6ff; color: #1d4ed8; }
+
+    /* 2 Featured Posts (Left Blue / Right Red) */
+    .feat-wrap { padding: 22px 0 8px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .feat-card { display: flex; flex-direction: column; justify-content: flex-end; min-height: 225px; padding: 20px; border-radius: 12px; color: #fff; box-shadow: 0 8px 22px rgba(15,23,42,.14); }
+    .f-blue { background: linear-gradient(135deg,#1d4ed8,#0f172a); border-bottom: 4px solid #2563eb; }
+    .f-red { background: linear-gradient(135deg,#dc2626,#0f172a); border-bottom: 4px solid #ef4444; }
+    .f-badge { align-self: flex-start; color: #fff; font-size: 10.5px; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 8px; }
+    .b-blue { background: #2563eb; } .b-red { background: #dc2626; }
+    .feat-card h2 { margin: 0 0 6px; font-size: clamp(18px, 2.2vw, 22px); font-weight: 800; line-height: 1.28; }
+    .f-meta { font-size: 12px; color: #f1f5f9; }
+
+    /* 3-Column Dual-Sidebar Layout */
+    .main-wrap { padding: 22px 0 46px; }
+    .layout { display: grid; grid-template-columns: 245px minmax(0, 1fr) 265px; gap: 20px; align-items: start; }
+
+    /* Left Sidebar (Posts) */
+    .left-sb { position: sticky; top: 76px; background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #1d4ed8; border-radius: 10px; padding: 15px; }
+    .left-sb h3 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #eff6ff; font-size: 13px; font-weight: 800; text-transform: uppercase; color: #1d4ed8; }
+    .lp-item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid #f1f5f9; align-items: start; }
+    .lp-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .lp-ph { width: 56px; height: 44px; border-radius: 5px; background: linear-gradient(135deg,#1d4ed8,#dc2626); color: #fff; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+    .lp-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #0f172a; display: block; }
+    .lp-title:hover { color: #dc2626; }
+    .lp-date { font-size: 11px; color: #64748b; }
+
+    /* Center Feed */
+    .sec-head { border-bottom: 2px solid #dc2626; margin-bottom: 16px; }
+    .sec-tab { display: inline-block; background: #1d4ed8; color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 6px 14px; }
+    .post-list { display: flex; flex-direction: column; gap: 16px; }
+    .card { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; align-items: start; }
+    .thumb { position: relative; width: 165px; height: 112px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 12px; text-transform: uppercase; }
+    .t-blue { background: linear-gradient(135deg,#1d4ed8,#1e3a8a); }
+    .t-red { background: linear-gradient(135deg,#dc2626,#991b1b); }
+    .t-dark { background: linear-gradient(135deg,#1e293b,#0f172a); }
+    .badge { position: absolute; bottom: 0; left: 0; background: #dc2626; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #0f172a; line-height: 1.32; }
+    .card h3 a:hover { color: #1d4ed8; }
+    .card p { margin: 0 0 8px; font-size: 13px; color: #475569; }
+    .meta { font-size: 12px; color: #64748b; display: flex; justify-content: space-between; }
+    .read-more { color: #dc2626; font-weight: 700; }
+
+    /* Right Sidebar (Blue & Red + White Cards) */
+    .right-sb { position: sticky; top: 76px; }
+    .sb-box { background: #fff; border: 1px solid #fecaca; border-top: 4px solid #dc2626; border-radius: 10px; padding: 15px; margin-bottom: 18px; }
+    .sb-box h3 { background: linear-gradient(90deg,#1d4ed8,#dc2626); color: #fff; font-size: 12px; font-weight: 800; text-transform: uppercase; padding: 7px 12px; margin: 0 0 12px; border-radius: 6px; }
+    .sb-list { list-style: none; margin: 0; padding: 0; }
+    .sb-list li { padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #1d4ed8; }
+    .sb-list li:last-child { border-bottom: 0; }
+    .pill { display: inline-block; color: #fff; border-radius: 5px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; margin: 0 5px 6px 0; }
+    .p-red { background: #dc2626; } .p-blue { background: #1d4ed8; }
+
+    /* 3-Column Black Footer */
+    .footer { background: #09090b; color: #fafafa; padding: 38px 0 22px; border-top: 4px solid #dc2626; }
+    .f-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-bottom: 24px; border-bottom: 1px solid #27272a; }
+    .footer h4 { margin: 0 0 12px; color: #fff; font-size: 15px; }
+    .footer p { margin: 0; font-size: 13.5px; color: #d4d4d8; line-height: 1.65; }
+    .footer ul { list-style: none; margin: 0; padding: 0; }
+    .footer li { margin-bottom: 8px; font-size: 13.5px; color: #d4d4d8; }
+    .footer a:hover { color: #60a5fa; }
+    .f-bottom { padding-top: 16px; font-size: 12.5px; color: #a1a1aa; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 1023px) {
+      .layout { grid-template-columns: minmax(0, 1fr) 265px; }
+      .left-sb { grid-column: 1 / -1; position: static; order: 3; }
+    }
+    @media (max-width: 768px) {
+      .feat-grid, .layout, .f-grid { grid-template-columns: 1fr; }
+      .right-sb { position: static; }
+    }
+    @media (max-width: 600px) {
+      .card { grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 10px; }
+      .thumb { width: 112px; height: 82px; font-size: 10px; }
+      .card p { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>TriPulse &#8212; Blue, Red &amp; White Dual-Sidebar Theme</span>
+      <div class="soc-bar">
+        <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+        <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+        <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+        <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+        <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="mark">TP</span> TriPulse</a>
+      <nav class="nav">
+        <a href="#top">Home</a>
+        <a href="#posts">News</a>
+        <a href="#posts">Tech</a>
+        <a href="#posts">Guides</a>
+        <a href="#footer">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="pages-bar">
+    <div class="container">
+      <ul class="pages-list">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#footer">About Us</a></li>
+        <li><a href="#footer">Privacy Policy</a></li>
+        <li><a href="#footer">Terms &amp; Conditions</a></li>
+        <li><a href="#footer">Disclaimer</a></li>
+        <li><a href="#footer">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2 Featured Posts (Left Blue / Right Red) -->
+  <section class="feat-wrap">
+    <div class="container">
+      <div class="feat-grid">
+        <a class="feat-card f-blue" href="#posts">
+          <span class="f-badge b-blue">Featured</span>
+          <h2>Top SEO Strategies for Fast Blogger Rankings in 2026</h2>
+          <span class="f-meta">Dec 31, 2026</span>
+        </a>
+        <a class="feat-card f-red" href="#posts">
+          <span class="f-badge b-red">Hot Story</span>
+          <h2>Breaking Updates: Essential Mobile Speed Optimization Guide</h2>
+          <span class="f-meta">Dec 30, 2026</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Dual Sidebar Layout -->
+  <main class="main-wrap" id="posts">
+    <div class="container layout">
+      <!-- Left Sidebar with Posts -->
+      <aside class="left-sb" aria-label="Left Sidebar">
+        <h3>Latest Posts</h3>
+        <a class="lp-item" href="#posts"><span class="lp-ph">1</span><span><span class="lp-title">Top SEO Strategies for Fast Rankings</span><span class="lp-date">Dec 31, 2026</span></span></a>
+        <a class="lp-item" href="#posts"><span class="lp-ph">2</span><span><span class="lp-title">Mobile Speed Optimization Guide</span><span class="lp-date">Dec 30, 2026</span></span></a>
+        <a class="lp-item" href="#posts"><span class="lp-ph">3</span><span><span class="lp-title">Compress Blog Images Under 100 KB</span><span class="lp-date">Dec 29, 2026</span></span></a>
+        <a class="lp-item" href="#posts"><span class="lp-ph">4</span><span><span class="lp-title">Complete AdSense Readiness Checklist</span><span class="lp-date">Dec 28, 2026</span></span></a>
+        <a class="lp-item" href="#posts"><span class="lp-ph">5</span><span><span class="lp-title">Trust Pages Every New Website Needs</span><span class="lp-date">Dec 27, 2026</span></span></a>
+      </aside>
+
+      <!-- Center Post Feed -->
+      <div>
+        <div class="sec-head"><span class="sec-tab">Latest Articles</span></div>
+        <div class="post-list">
+          <article class="card">
+            <div class="thumb t-blue">Tech News<span class="badge">Hot</span></div>
+            <div>
+              <h3><a href="#posts">Best Budget Laptops for Blogging &amp; Video Editing</a></h3>
+              <p>Fast performance, crisp displays, and reliable battery life compared side by side.</p>
+              <div class="meta"><span>Dec 30, 2026</span><span class="read-more">Read &#8594;</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb t-red">SEO Guide<span class="badge">Guide</span></div>
+            <div>
+              <h3><a href="#posts">How to Crop Screenshots to 4:3 for Clean Thumbnails</a></h3>
+              <p>Keep your homepage looking neat while cutting image file size in half.</p>
+              <div class="meta"><span>Dec 29, 2026</span><span class="read-more">Read &#8594;</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb t-dark">Tutorials<span class="badge">New</span></div>
+            <div>
+              <h3><a href="#posts">Setting Up Clean Navigation &amp; Footer Menus in Blogger</a></h3>
+              <p>A quick layout walkthrough so visitors find important pages effortlessly.</p>
+              <div class="meta"><span>Dec 28, 2026</span><span class="read-more">Read &#8594;</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right Sidebar (Blue & Red + White) -->
+      <aside class="right-sb" aria-label="Right Sidebar">
+        <div class="sb-box">
+          <h3>Popular Posts</h3>
+          <ul class="sb-list">
+            <li><a href="#posts">Top SEO Strategies for Fast Rankings</a></li>
+            <li><a href="#posts">Mobile Speed Optimization Guide</a></li>
+            <li><a href="#posts">Compress Images Under 100 KB</a></li>
+            <li><a href="#posts">AdSense Readiness Checklist</a></li>
+          </ul>
+        </div>
+        <div class="sb-box">
+          <h3>Categories</h3>
+          <div>
+            <a class="pill p-red" href="#posts">Breaking</a>
+            <a class="pill p-blue" href="#posts">Technology</a>
+            <a class="pill p-red" href="#posts">SEO Guide</a>
+            <a class="pill p-blue" href="#posts">Blogging</a>
+            <a class="pill p-red" href="#posts">Tutorials</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <h4>About TriPulse</h4>
+          <p>A 100% original dual-sidebar Blogger theme featuring a bold Blue, Red &amp; White palette, 2 Featured Posts, auto Latest Posts in the left sidebar, and a 3-column black footer.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#posts">About Us</a></li>
+            <li><a href="#posts">Privacy Policy</a></li>
+            <li><a href="#posts">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="soc-bar" style="margin-top:8px;">
+            <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+            <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+            <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+            <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+            <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>&#169; 2026 TriPulse &#8212; Free Blogger Templates</span>
+        <span>Dual Sidebar &middot; Blue, Red &amp; White</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
