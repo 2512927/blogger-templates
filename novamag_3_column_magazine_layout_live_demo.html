@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>NovaMag — 3-Column Magazine Layout | Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Slim Dark Top Bar with 5 Colorful Social Icons */
+    .topbar { background: #0b1120; color: #e2e8f0; border-bottom: 1px solid #1e293b; padding: 6px 0; font-size: 12px; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .topbar-links { display: flex; align-items: center; gap: 12px; }
+    .topbar-links a { color: #93c5fd; font-weight: 600; }
+    .topbar-links a:hover { color: #ffffff; }
+    .soc-bar { display: flex; align-items: center; gap: 7px; }
+    .soc { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; transition: transform .15s; }
+    .soc:hover { transform: translateY(-1px); }
+    .soc svg { width: 12px; height: 12px; fill: #ffffff; }
+    .yt { background: #ff0000; }
+    .ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .fb { background: #1877f2; }
+    .tg { background: #0088cc; }
+    .wa { background: #25d366; }
+
+    /* Clean White Header + Blue Horizontal Menu */
+    .header { background: #ffffff; border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(15, 23, 42, .05); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; color: #0f172a; }
+    .mark { width: 32px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #ffffff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+    .nav a { color: #2563eb; font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 6px; }
+    .nav a:hover { background: #eff6ff; color: #1d4ed8; }
+
+    /* Dark Navy-to-Blue Gradient Hero Banner */
+    .hero { background: linear-gradient(135deg, #0b1120 0%, #0f172a 48%, #1d4ed8 100%); color: #ffffff; text-align: center; padding: 50px 0 46px; }
+    .hero h1 { margin: 0 auto 12px; font-size: clamp(24px, 4.4vw, 38px); font-weight: 800; line-height: 1.2; max-width: 720px; }
+    .hero p { margin: 0 auto 24px; color: #cbd5e1; font-size: 15px; max-width: 560px; }
+    .search-box { display: flex; align-items: center; max-width: 480px; margin: 0 auto; background: #ffffff; border-radius: 10px; padding: 5px; box-shadow: 0 10px 26px rgba(0, 0, 0, .28); }
+    .search-box input { flex: 1; border: 0; outline: none; background: transparent; padding: 10px 14px; font-size: 14px; color: #0f172a; font-family: inherit; }
+    .search-box button { background: #2563eb; color: #ffffff; border: 0; border-radius: 7px; padding: 10px 20px; font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .search-box button:hover { background: #1d4ed8; }
+
+    /* Full-Width 3-Column Card Grid (No Sidebar) */
+    .main-wrap { padding: 36px 0 50px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(15, 23, 42, .04); display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, .09); }
+    .banner { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; }
+    .b-blue { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+    .b-teal { background: linear-gradient(135deg, #0f766e, #115e59); }
+    .b-purple { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+    .b-crimson { background: linear-gradient(135deg, #9f1239, #881337); }
+    .b-orange { background: linear-gradient(135deg, #92400e, #78350f); }
+    .b-slate { background: linear-gradient(135deg, #1e293b, #0f172a); }
+    .card-body { padding: 16px 18px; display: flex; flex-direction: column; flex: 1; }
+    .pill { align-self: flex-start; background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .card h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.35; color: #0f172a; }
+    .card h2 a:hover { color: #2563eb; }
+    .card p { margin: 0 0 14px; font-size: 13.5px; color: #64748b; line-height: 1.55; }
+    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #64748b; }
+    .read-more { color: #2563eb; font-weight: 600; }
+
+    /* 3-Column Black Footer */
+    .footer { background: #0b1120; color: #f8fafc; padding: 38px 0 22px; }
+    .f-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-bottom: 24px; border-bottom: 1px solid #1e293b; }
+    .footer h4 { margin: 0 0 12px; color: #ffffff; font-size: 15px; }
+    .footer p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.65; }
+    .footer ul { list-style: none; margin: 0; padding: 0; }
+    .footer li { margin-bottom: 8px; font-size: 13.5px; color: #cbd5e1; }
+    .footer a:hover { color: #60a5fa; }
+    .f-bottom { padding-top: 16px; font-size: 12.5px; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      .f-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-links">
+        <span>NovaMag — Live Preview Demo</span>
+        <a href="https://raw.githubusercontent.com/2512927/blogger-templates/main/Free-Blogger-Templates-Theme.zip">Download .zip</a>
+      </div>
+      <div class="soc-bar">
+        <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+        <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+        <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+        <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+        <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="mark">NM</span> NovaMag</a>
+      <nav class="nav" aria-label="Main Menu">
+        <a href="#top">Home</a>
+        <a href="#posts">Magazine</a>
+        <a href="#posts">Tech</a>
+        <a href="#posts">Lifestyle</a>
+        <a href="#footer">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Modern 3-Column Magazine Layout</h1>
+      <p>Clean cards, responsive design, fast loading speed, and built-in AdSense-ready sections for your Blogger site.</p>
+      <form class="search-box" onsubmit="return false;">
+        <input type="search" placeholder="Search articles..." />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="main-wrap" id="posts">
+    <div class="container">
+      <div class="grid">
+        <article class="card">
+          <div class="banner b-blue">Tech Review</div>
+          <div class="card-body">
+            <span class="pill">Technology</span>
+            <h2><a href="#posts">Top 10 Budget Laptops for Creators in 2026</a></h2>
+            <p>Compare battery life, display sharpness, and performance across the best value laptops this year.</p>
+            <div class="card-foot"><span>Dec 29, 2026</span><span class="read-more">Read More &#8594;</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="banner b-teal">Lifestyle</div>
+          <div class="card-body">
+            <span class="pill">Lifestyle</span>
+            <h2><a href="#posts">Minimal Desk Setup Ideas for Focused Work</a></h2>
+            <p>Simple lighting, cable management, and desk accessories that keep your workspace calm and productive.</p>
+            <div class="card-foot"><span>Dec 28, 2026</span><span class="read-more">Read More &#8594;</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="banner b-purple">SEO Guide</div>
+          <div class="card-body">
+            <span class="pill">Blogging</span>
+            <h2><a href="#posts">How to Speed Up Any Blogger Site in 15 Minutes</a></h2>
+            <p>Practical image sizing, clean widget setups, and Core Web Vitals tips for faster rankings.</p>
+            <div class="card-foot"><span>Dec 27, 2026</span><span class="read-more">Read More &#8594;</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="banner b-crimson">Travel</div>
+          <div class="card-body">
+            <span class="pill">Travel</span>
+            <h2><a href="#posts">Weekend Escape Guide: Heritage Trails &amp; Cafes</a></h2>
+            <p>Plan an easy two-day itinerary with local food spots, morning walks, and sunset viewpoints.</p>
+            <div class="card-foot"><span>Dec 25, 2026</span><span class="read-more">Read More &#8594;</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="banner b-orange">Design</div>
+          <div class="card-body">
+            <span class="pill">Design</span>
+            <h2><a href="#posts">Choosing Clean Typography for Magazine Blogs</a></h2>
+            <p>Pair readable body fonts with bold headings to keep readers scrolling longer on mobile.</p>
+            <div class="card-foot"><span>Dec 24, 2026</span><span class="read-more">Read More &#8594;</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="banner b-slate">Tutorial</div>
+          <div class="card-body">
+            <span class="pill">Tutorials</span>
+            <h2><a href="#posts">Essential Pages Every New Blog Needs First</a></h2>
+            <p>About, Contact, Privacy Policy, and Disclaimer setup tips for building reader trust.</p>
+            <div class="card-foot"><span>Dec 22, 2026</span><span class="read-more">Read More &#8594;</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <h4>About NovaMag</h4>
+          <p>A fast, clean 3-column magazine Blogger template with editable Layout sections, dark top bar, and zero sidebar clutter.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#posts">About Us</a></li>
+            <li><a href="#posts">Privacy Policy</a></li>
+            <li><a href="#posts">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="soc-bar" style="margin-top:8px;">
+            <a class="soc yt" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+            <a class="soc ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+            <a class="soc fb" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+            <a class="soc tg" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg></a>
+            <a class="soc wa" href="https://whatsapp.com/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.05 21.8h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.84-9.95 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>&#169; 2026 NovaMag Demo &#8212; Free Blogger Templates</span>
+        <span>Fast &middot; Responsive &middot; No Sidebar</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
