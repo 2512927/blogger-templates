@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearMag – Colorful Blue Theme with Featured Posts &amp; Sidebar (Live Demo)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 50%, #f0f9ff 100%);
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Social Bar */
+    .topbar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+      color: #bae6fd;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .social-bar { display: flex; gap: 8px; align-items: center; }
+    .soc {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; transition: transform .15s;
+    }
+    .soc:hover { transform: translateY(-2px); }
+    .soc svg { width: 14px; height: 14px; fill: #fff; }
+    .yt { background: #ff0000; }
+    .ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .fb { background: #1877f2; }
+    .x { background: #000000; border: 1px solid #52525b; }
+
+    /* Sticky Blue Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 52%, #0284c7 100%);
+      border-bottom: 3px solid #38bdf8;
+      box-shadow: 0 6px 22px rgba(29, 78, 216, 0.25);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: #fff; }
+    .badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    }
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav a { color: #fff; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 8px; }
+    .nav a:hover { background: rgba(255, 255, 255, .2); }
+
+    /* Pages Strip */
+    .pages-strip {
+      background: #dbeafe;
+      border-bottom: 1px solid #93c5fd;
+      padding: 8px 0;
+    }
+    .pages-strip ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    .pages-strip a {
+      display: inline-block; padding: 5px 12px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; color: #1e3a8a;
+    }
+    .pages-strip a:hover, .pages-strip a.active { background: #1d4ed8; color: #fff; }
+
+    /* Main Wrapper */
+    main { padding: 28px 0 54px; }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid #bfdbfe;
+    }
+    .sec-head h2 {
+      margin: 0; font-size: 19px; font-weight: 800; color: #1e3a8a;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .sec-head h2::before {
+      content: ""; display: inline-block; width: 5px; height: 20px; border-radius: 4px;
+      background: linear-gradient(180deg, #2563eb 0%, #0ea5e9 100%);
+    }
+    .sec-tag {
+      font-size: 11.5px; font-weight: 700; color: #1d4ed8;
+      background: #dbeafe; padding: 3px 10px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+
+    /* Featured Posts Hero */
+    .featured-wrap { margin-bottom: 30px; }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+    .feat-hero {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .feat-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14); }
+    .feat-hero-media {
+      position: relative; aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 55%, #38bdf8 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 28px; font-weight: 900; letter-spacing: .04em;
+    }
+    .feat-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: linear-gradient(90deg, #1d4ed8, #0284c7);
+      color: #fff; font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
+    }
+    .feat-hero-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .feat-hero-body h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 800; color: #1d4ed8; }
+    .feat-meta { font-size: 12px; color: #64748b; font-weight: 600; }
+    .feat-hero-body p { margin: 0; font-size: 14px; color: #334155; }
+    .feat-read { margin-top: auto; font-size: 13px; font-weight: 700; color: #1d4ed8; }
+
+    .feat-stack { display: flex; flex-direction: column; gap: 14px; }
+    .feat-mini {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid #0284c7;
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      min-height: 140px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .feat-mini:nth-child(2) { border-top-color: #6366f1; }
+    .feat-mini:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.12); }
+    .feat-mini-media {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .04em;
+    }
+    .feat-mini:nth-child(2) .feat-mini-media {
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+    }
+    .feat-mini-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    .feat-mini-cat { font-size: 10.5px; font-weight: 800; color: #0284c7; text-transform: uppercase; letter-spacing: .04em; }
+    .feat-mini-body h3 { margin: 0; font-size: 15.5px; line-height: 1.32; font-weight: 800; color: #1d4ed8; }
+
+    /* Content + Right Sidebar */
+    .content-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* 3-Column Posts Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14); }
+    .card.c2 { border-top-color: #0ea5e9; }
+    .card.c3 { border-top-color: #10b981; }
+    .card.c4 { border-top-color: #f59e0b; }
+    .card.c5 { border-top-color: #6366f1; }
+    .card.c6 { border-top-color: #ec4899; }
+    .thumb {
+      aspect-ratio: 16 / 10;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .04em;
+    }
+    .t1 { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .t2 { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .t3 { background: linear-gradient(135deg, #059669, #34d399); }
+    .t4 { background: linear-gradient(135deg, #d97706, #fbbf24); }
+    .t5 { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+    .t6 { background: linear-gradient(135deg, #db2777, #f472b6); }
+    .card-body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-cat { font-size: 10.5px; font-weight: 800; color: #0284c7; text-transform: uppercase; letter-spacing: .04em; }
+    .card-title { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 800; color: #1d4ed8; }
+    .card-excerpt { margin: 0; font-size: 13px; color: #334155; }
+    .card-meta { margin-top: auto; padding-top: 8px; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; }
+
+    /* Sidebar */
+    .sidebar { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 20px; }
+    .widget {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.06);
+    }
+    .widget h3 {
+      margin: 0 0 12px; padding-bottom: 8px;
+      border-bottom: 2px solid #dbeafe;
+      color: #1e3a8a; font-size: 14.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+    .pop-list { list-style: none; margin: 0; padding: 0; }
+    .pop-list li {
+      padding: 9px 0; border-bottom: 1px solid #e2e8f0;
+      font-size: 13.5px; line-height: 1.4;
+    }
+    .pop-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pop-list a { color: #1d4ed8; font-weight: 600; }
+    .pop-list a:hover { color: #0284c7; }
+    .labels { display: flex; flex-wrap: wrap; gap: 6px; }
+    .labels a {
+      display: inline-block; padding: 5px 11px; border-radius: 999px;
+      background: #eff6ff; border: 1px solid #93c5fd;
+      color: #1d4ed8; font-size: 12.5px; font-weight: 700;
+    }
+    .labels a:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+    /* Sample White Privacy Policy Page Box */
+    .page-sample {
+      margin-top: 28px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.06);
+    }
+    .page-sample h2 { margin: 0 0 10px; color: #1d4ed8; font-size: 22px; }
+    .page-sample p { margin: 0 0 8px; color: #0f172a; font-size: 14.5px; }
+
+    /* Black 3-Column Footer */
+    footer {
+      background: #0b0f19;
+      color: #cbd5e1;
+      padding: 40px 0 22px;
+      border-top: 3px solid #2563eb;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    footer h4 { margin: 0 0 12px; color: #ffffff; font-size: 15px; }
+    footer ul { list-style: none; margin: 0; padding: 0; }
+    footer li { margin-bottom: 8px; font-size: 13.5px; }
+    footer a:hover { color: #38bdf8; }
+    .footer-bottom {
+      margin-top: 26px; padding-top: 16px;
+      border-top: 1px solid #1e293b;
+      text-align: center; font-size: 13px; color: #94a3b8;
+    }
+
+    @media (max-width: 1024px) {
+      .content-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; }
+    }
+    @media (max-width: 820px) {
+      .feat-grid { grid-template-columns: 1fr; }
+      .content-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 599px) {
+      .grid { grid-template-columns: 1fr; }
+      .feat-mini { grid-template-columns: 105px minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Social Bar (4 Icons: YouTube, Instagram, Facebook, X) -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-label">Follow Us</span>
+      <div class="social-bar">
+        <a class="soc yt" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <a class="soc ig" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0 3.3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 10.7a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm6.8-11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></a>
+        <a class="soc fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.6-.1-2.9-.1C11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+        <a class="soc x" href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Vibrant Blue Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="badge">CM</span>
+        <span>ClearMag</span>
+      </a>
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#">Featured</a>
+        <a href="#">Tech</a>
+        <a href="#">Blogging</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Pages Strip -->
+  <div class="pages-strip">
+    <div class="container">
+      <ul>
+        <li><a class="active" href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#privacy">Privacy Policy</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Featured Posts Section -->
+    <section class="featured-wrap">
+      <div class="sec-head">
+        <h2>Featured Posts</h2>
+        <span class="sec-tag">Top Picks</span>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-hero">
+          <div class="feat-hero-media">
+            FEATURED STORY
+            <span class="feat-badge">Blogging</span>
+          </div>
+          <div class="feat-hero-body">
+            <h3><a href="#">Complete Guide to Designing a Fast &amp; Colorful Magazine Blog</a></h3>
+            <div class="feat-meta">Dec 31, 2026 &bull; 5 min read</div>
+            <p>Learn how featured hero sections, clean white reading pages, and a balanced right sidebar boost pageviews and reader engagement.</p>
+            <a class="feat-read" href="#">Read Article &rarr;</a>
+          </div>
+        </article>
+        <div class="feat-stack">
+          <article class="feat-mini">
+            <div class="feat-mini-media">SEO</div>
+            <div class="feat-mini-body">
+              <span class="feat-mini-cat">SEO Tips</span>
+              <h3><a href="#">10 On-Page SEO Checks Every Blogger Should Run</a></h3>
+              <div class="feat-meta">Dec 30, 2026</div>
+            </div>
+          </article>
+          <article class="feat-mini">
+            <div class="feat-mini-media">TECH</div>
+            <div class="feat-mini-body">
+              <span class="feat-mini-cat">Design</span>
+              <h3><a href="#">Why High-Contrast Blue Titles Improve Reading Speed</a></h3>
+              <div class="feat-meta">Dec 29, 2026</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 3-Column Posts + Right Sidebar -->
+    <div class="sec-head">
+      <h2>Latest Articles</h2>
+      <span class="sec-tag">ClearMag</span>
+    </div>
+
+    <div class="content-layout">
+      <div>
+        <div class="grid">
+          <article class="card">
+            <div class="thumb t1">GUIDE</div>
+            <div class="card-body">
+              <span class="card-cat">Blogger</span>
+              <h3 class="card-title"><a href="#">How to Upload Blogger XML Safely on Mobile</a></h3>
+              <p class="card-excerpt">Step-by-step restore method without losing gadgets or breaking layout sections.</p>
+              <div class="card-meta"><span>Dec 31, 2026</span><span>Read &rarr;</span></div>
+            </div>
+          </article>
+          <article class="card c2">
+            <div class="thumb t2">SPEED</div>
+            <div class="card-body">
+              <span class="card-cat">Performance</span>
+              <h3 class="card-title"><a href="#">Image Compression Tips for Instant Loading</a></h3>
+              <p class="card-excerpt">Keep crisp visuals while keeping Core Web Vitals firmly in the green.</p>
+              <div class="card-meta"><span>Dec 30, 2026</span><span>Read &rarr;</span></div>
+            </div>
+          </article>
+          <article class="card c3">
+            <div class="thumb t3">ADS</div>
+            <div class="card-body">
+              <span class="card-cat">Monetize</span>
+              <h3 class="card-title"><a href="#">Best Sidebar Ad Placements for Magazines</a></h3>
+              <p class="card-excerpt">Place display units naturally without hurting readability on phones.</p>
+              <div class="card-meta"><span>Dec 29, 2026</span><span>Read &rarr;</span></div>
+            </div>
+          </article>
+          <article class="card c4">
+            <div class="thumb t4">LAYOUT</div>
+            <div class="card-body">
+              <span class="card-cat">Customization</span>
+              <h3 class="card-title"><a href="#">Managing Labels &amp; Popular Posts Gadgets</a></h3>
+              <p class="card-excerpt">Organize your right sidebar widgets directly from Blogger Layout.</p>
+              <div class="card-meta"><span>Dec 28, 2026</span><span>Read &rarr;</span></div>
+            </div>
+          </article>
+          <article class="card c5">
+            <div class="thumb t5">UI</div>
+            <div class="card-body">
+              <span class="card-cat">Design</span>
+              <h3 class="card-title"><a href="#">Choosing Colorful Card Accents That Pop</a></h3>
+              <p class="card-excerpt">Clean 4px top borders add energy while preserving crisp white space.</p>
+              <div class="card-meta"><span>Dec 27, 2026</span><span>Read &rarr;</span></div>
+            </div>
+          </article>
+          <article class="card c6">
+            <div class="thumb t6">MOBILE</div>
+            <div class="card-body">
+              <span class="card-cat">Responsive</span>
+              <h3 class="card-title"><a href="#">Building Mobile-First Reading Experiences</a></h3>
+              <p class="card-excerpt">Adaptive grids that shift smoothly from 3 columns to 1 on smaller screens.</p>
+              <div class="card-meta"><span>Dec 26, 2026</span><span>Read &rarr;</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sample White Privacy Policy Box -->
+        <section class="page-sample" id="privacy">
+          <h2>Privacy Policy</h2>
+          <p>This sample confirms that all static pages and posts always display on a clean <strong>white background</strong> with sharp <strong>black body text</strong> and <strong>Royal Blue headings</strong>.</p>
+          <p>No dark-mode inversion will affect your Privacy Policy, Disclaimer, or articles.</p>
+        </section>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar">
+        <div class="widget">
+          <h3>Popular Posts</h3>
+          <ul class="pop-list">
+            <li><a href="#">Complete Guide to Designing a Fast &amp; Colorful Magazine Blog</a></li>
+            <li><a href="#">10 On-Page SEO Checks Every Blogger Should Run</a></li>
+            <li><a href="#">How to Upload Blogger XML Safely on Mobile</a></li>
+            <li><a href="#">Image Compression Tips for Instant Loading</a></li>
+            <li><a href="#">Best Sidebar Ad Placements for Magazines</a></li>
+          </ul>
+        </div>
+        <div class="widget">
+          <h3>Categories</h3>
+          <div class="labels">
+            <a href="#">Blogger (12)</a>
+            <a href="#">SEO Tips (8)</a>
+            <a href="#">Design (6)</a>
+            <a href="#">Speed (5)</a>
+            <a href="#">Monetize (4)</a>
+            <a href="#">Tech (9)</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Black 3-Column Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>About Us</h4>
+          <p style="font-size:13.5px;margin:0;">ClearMag is a clean, colorful blue magazine Blogger template featuring a top Featured Posts hero, 3-column post grid, and customizable right sidebar.</p>
+        </div>
+        <div>
+          <h4>Important Pages</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">X (Twitter)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 ClearMag. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
