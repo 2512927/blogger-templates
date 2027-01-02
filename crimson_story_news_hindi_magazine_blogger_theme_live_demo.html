@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crimson Story News – Hindi Magazine Blogger Theme (Live Demo)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Crimson Social Bar */
+    .topbar {
+      background: #9f1239;
+      padding: 6px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+    .soc {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .15s;
+    }
+    .soc:hover { transform: translateY(-2px); }
+    .soc svg { width: 14px; height: 14px; fill: #9f1239; }
+
+    /* Site Title Header */
+    .site-header {
+      background: #ffffff;
+      padding: 16px 0;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 900;
+      color: #be123c;
+      letter-spacing: -0.02em;
+    }
+
+    /* Crimson Navigation Bar */
+    .navbar {
+      background: #be123c;
+      color: #ffffff;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .nav-list a {
+      display: block;
+      padding: 12px 16px;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .nav-list a:hover {
+      background: #9f1239;
+    }
+
+    /* Breaking / Recent Ticker Bar */
+    .ticker-wrap {
+      padding: 14px 0 6px;
+    }
+    .ticker {
+      display: flex;
+      align-items: center;
+      border: 1px solid #f1f5f9;
+      background: #f8fafc;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .ticker-badge {
+      background: #be123c;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-items {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 6px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+    .ticker-items a:hover { text-decoration: underline; }
+
+    /* 4 Circular Story Highlights */
+    .stories-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding: 20px 0 26px;
+      text-align: center;
+    }
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .story-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 50%, #e11d48 100%);
+      transition: transform .18s ease;
+    }
+    .story-item:hover .story-ring { transform: scale(1.04); }
+    .story-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: linear-gradient(135deg, #0b5ed7, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 10px;
+    }
+    .story-circle.gold {
+      background: linear-gradient(135deg, #a16207, #ca8a04);
+    }
+    .story-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    /* Main Content + Right Sidebar */
+    .content-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 24px;
+      padding-bottom: 40px;
+      align-items: start;
+    }
+
+    /* 3-Column Post Grid */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .post-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .post-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.1);
+    }
+    .post-thumb {
+      aspect-ratio: 16 / 10;
+      background: #f5d8dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9f1239;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    .post-thumb.img-alt {
+      background: linear-gradient(135deg, #1e3a8a, #d97706);
+      color: #ffffff;
+    }
+    .post-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .post-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #1d4ed8;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      margin: 0;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .post-date {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .widget {
+      background: #ffffff;
+      border: 1px solid #fecdd3;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .widget h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #be123c;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #be123c;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+    .search-btn {
+      background: #be123c;
+      color: #ffffff;
+      border: 0;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-btn:hover { background: #9f1239; }
+    .cat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .cat-list li {
+      padding: 6px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #be123c;
+    }
+    .cat-list li::before {
+      content: "• ";
+      font-weight: 900;
+    }
+    .cat-list a:hover { text-decoration: underline; }
+
+    /* Black 2-Column Footer */
+    .footer {
+      background: #0b0b0c;
+      color: #f8fafc;
+      padding: 36px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+    .footer h4 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #be123c;
+    }
+    .footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .footer li {
+      padding: 8px 0;
+      border-bottom: 1px solid #262626;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+    .footer li a:hover { color: #fda4af; }
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .footer-copy {
+      text-align: center;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 960px) {
+      .content-layout { grid-template-columns: 1fr; }
+      .stories-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-ring { width: 120px; height: 120px; }
+      .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .posts-grid, .footer-grid { grid-template-columns: 1fr; }
+      .story-ring { width: 105px; height: 105px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Crimson Social Bar (4 Icons: Facebook, Instagram, X, YouTube) -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a class="soc" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.6-.1-2.9-.1C11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+      <a class="soc" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0 3.3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 10.7a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm6.8-11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></a>
+      <a class="soc" href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+      <a class="soc" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">Crimson Story News</h1>
+    </div>
+  </header>
+
+  <!-- Crimson Navigation Bar -->
+  <nav class="navbar">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="#">होम</a></li>
+        <li><a href="#">समाचार</a></li>
+        <li><a href="#">टेक्नोलॉजी</a></li>
+        <li><a href="#">हमारे बारे में</a></li>
+        <li><a href="#">संपर्क</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Breaking / Old Posts Ticker Strip -->
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span class="ticker-badge">पुरानी पोस्ट</span>
+        <div class="ticker-items">
+          <a href="#">• Online Earning</a>
+          <a href="#">• Team</a>
+          <a href="#">• Free AI Image Prompt</a>
+          <a href="#">• Pro Tools</a>
+          <a href="#">• Electricity Bill Guide</a>
+          <a href="#">• Tech Updates</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Circular Story Highlights -->
+    <section class="stories-row">
+      <a class="story-item" href="#">
+        <div class="story-ring"><div class="story-circle">AI PROMPT</div></div>
+        <span class="story-title">Free AI Image Prompt</span>
+      </a>
+      <a class="story-item" href="#">
+        <div class="story-ring"><div class="story-circle">TEAM</div></div>
+        <span class="story-title">Team</span>
+      </a>
+      <a class="story-item" href="#">
+        <div class="story-ring"><div class="story-circle gold">EARNING</div></div>
+        <span class="story-title">Online Earning</span>
+      </a>
+      <a class="story-item" href="#">
+        <div class="story-ring"><div class="story-circle">DEMO</div></div>
+        <span class="story-title">Tech Demo</span>
+      </a>
+    </section>
+
+    <!-- Main 3-Column Posts Grid + Right Sidebar -->
+    <div class="content-layout">
+      <div class="posts-grid">
+        <article class="post-card">
+          <div class="post-thumb">AI PROMPT</div>
+          <div class="post-body">
+            <h3 class="post-title"><a href="#">Free AI Image Prompt Generator Guide</a></h3>
+            <p class="post-excerpt">Create detailed, professional AI image prompts instantly for blogs and thumbnails.</p>
+            <span class="post-date">December 30, 2026</span>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="post-thumb">POLICY</div>
+          <div class="post-body">
+            <h3 class="post-title"><a href="#">Essential Blog Policy Pages Checklist</a></h3>
+            <p class="post-excerpt">Make sure your site has clear Privacy Policy, Disclaimer, and Terms pages ready.</p>
+            <span class="post-date">December 29, 2026</span>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="post-thumb img-alt">ONLINE EARNING</div>
+          <div class="post-body">
+            <h3 class="post-title"><a href="#">Powerful AI Image Prompt Tricks</a></h3>
+            <p class="post-excerpt">इस फ्री ऑनलाइन टूल की मदद से आप कुछ ही सेकंड में बेहतरीन इमेज प्रॉम्प्ट बना सकते हैं।</p>
+            <span class="post-date">December 29, 2026</span>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="post-thumb">TECH</div>
+          <div class="post-body">
+            <h3 class="post-title"><a href="#">Latest Blogging &amp; SEO Updates</a></h3>
+            <p class="post-excerpt">Simple tips to boost organic search clicks and improve mobile reading comfort.</p>
+            <span class="post-date">December 28, 2026</span>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="post-thumb">CALCULATOR</div>
+          <div class="post-body">
+            <h3 class="post-title"><a href="#">Electricity Bill Calculator India</a></h3>
+            <p class="post-excerpt">Work out your monthly electricity bill easily using updated state slab rates.</p>
+            <span class="post-date">December 27, 2026</span>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="post-thumb">PRO</div>
+          <div class="post-body">
+            <h3 class="post-title"><a href="#">Pro Blogging Tools for Beginners</a></h3>
+            <p class="post-excerpt">Discover lightweight, free online tools that save time on writing and design.</p>
+            <span class="post-date">August 10, 2026</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar">
+        <div class="widget">
+          <h3>खोजें</h3>
+          <input class="search-input" type="text" placeholder="Search this blog" />
+          <button class="search-btn" type="button">Search</button>
+        </div>
+        <div class="widget">
+          <h3>श्रेणियाँ</h3>
+          <ul class="cat-list">
+            <li><a href="#">Free AI Image Prompt</a></li>
+            <li><a href="#">Online Earning</a></li>
+            <li><a href="#">Pro Tools</a></li>
+            <li><a href="#">Terms and Conditions</a></li>
+            <li><a href="#">डेमो</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Black 2-Column Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Terms and Conditions</a></li>
+            <li><a href="#">Disclaimer</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Labels</h4>
+          <ul>
+            <li><a href="#">Free AI Image Prompt</a></li>
+            <li><a href="#">Online Earning</a></li>
+            <li><a href="#">Pro Tools</a></li>
+            <li><a href="#">Terms and Conditions</a></li>
+            <li><a href="#">डेमो</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-social">
+        <a class="soc" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.6-.1-2.9-.1C11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+        <a class="soc" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0 3.3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 10.7a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm6.8-11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></a>
+        <a class="soc" href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+        <a class="soc" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      </div>
+      <div class="footer-copy">Crimson Story News | सर्वाधिकार सुरक्षित</div>
+    </div>
+  </footer>
+
+</body>
+</html>
