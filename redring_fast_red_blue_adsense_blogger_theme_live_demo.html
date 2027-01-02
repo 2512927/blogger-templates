@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedRing – Fast Red &amp; Blue AdSense Blogger Theme (Live Demo)</title>
+  <style>
+    :root {
+      --red: #d21f3c;
+      --dark: #8c0f26;
+      --blue: #0b57d0;
+      --pale: #fff6f7;
+      --line: #f5d5da;
+      --text: #26202a;
+      --muted: #655a66;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--pale);
+      color: var(--text);
+      font: 16px/1.65 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--red); text-decoration: none; }
+    .wrap { max-width: 1180px; margin: auto; padding: 0 16px; }
+
+    /* Top Bar */
+    .topbar { background: var(--dark); padding: 6px 0; }
+    .topbar .wrap { display: flex; justify-content: flex-end; }
+    .social { display: flex; gap: 8px; }
+    .social a {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--white); color: var(--red);
+      transition: background .15s, color .15s;
+    }
+    .social a:hover { background: var(--red); color: var(--white); }
+    .social svg { width: 15px; height: 15px; fill: currentColor; }
+
+    /* Header */
+    .head { background: var(--white); padding: 18px 0; }
+    .site-title { font-size: 32px; font-weight: 800; color: var(--red); line-height: 1.2; margin: 0; }
+    .site-desc { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Red Navigation */
+    nav { background: var(--red); }
+    nav .links { display: flex; flex-wrap: wrap; }
+    nav a { color: var(--white); padding: 11px 16px; font-weight: 600; font-size: 14.5px; }
+    nav a:hover { background: var(--dark); }
+
+    /* Smooth Scrolling Ticker */
+    .ticker {
+      display: flex; background: #fff; border: 1px solid var(--line);
+      border-radius: 8px; overflow: hidden; margin-top: 16px;
+    }
+    .ticker b { background: var(--red); color: #fff; padding: 8px 14px; white-space: nowrap; font-size: 13.5px; }
+    .ticker-view { flex: 1; min-width: 0; overflow: hidden; padding: 8px 0; }
+    .ticker-track { display: flex; width: max-content; animation: run 28s linear infinite; }
+    .ticker-track a { white-space: nowrap; padding-right: 40px; font-weight: 700; color: var(--blue); font-size: 14px; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    @keyframes run { to { transform: translateX(-50%); } }
+
+    /* 4 Spinning Conic-Gradient Story Rings */
+    .featured {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 22px;
+    }
+    .featured a { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .ring { position: relative; width: 170px; height: 170px; border-radius: 50%; }
+    .ring::before {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(#d21f3c, #0b57d0, #d21f3c, #0b57d0, #d21f3c);
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ring b {
+      position: absolute; inset: 7px; border-radius: 50%;
+      border: 4px solid #fff; background: #0b57d0;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 15px;
+      transition: transform .25s;
+    }
+    .ring b.alt { background: linear-gradient(135deg, #1e3a8a, #d97706); }
+    .featured a:hover .ring b { transform: scale(1.05); }
+    .featured span { margin-top: 10px; font-size: 15.5px; font-weight: 800; color: var(--blue); }
+
+    /* Main Content + Right Sidebar */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      margin: 26px 0 40px;
+      align-items: start;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(210, 31, 60, 0.1); }
+    .thumb {
+      aspect-ratio: 16 / 10;
+      background: var(--line);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--dark); font-weight: 800; font-size: 13px;
+    }
+    .thumb.img-alt { background: linear-gradient(135deg, #0b57d0, #d21f3c); color: #fff; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--blue); line-height: 1.35; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--text); }
+    .card .meta { margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--muted); }
+
+    /* Sidebar */
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+    .widget {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .widget h3 {
+      margin: 0 0 12px; font-size: 16px; font-weight: 800;
+      color: var(--red); padding-bottom: 6px; border-bottom: 2px solid var(--red);
+    }
+    .search-box { display: flex; flex-direction: column; gap: 8px; }
+    .search-box input {
+      width: 100%; padding: 8px 10px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+    }
+    .search-box button {
+      align-self: flex-start; background: var(--red); color: #fff;
+      border: 0; padding: 8px 18px; border-radius: 6px; font-weight: 700; cursor: pointer;
+    }
+    .w-list { list-style: none; margin: 0; padding: 0; }
+    .w-list li { padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 600; }
+    .w-list li:last-child { border-bottom: 0; }
+    .w-list a { color: var(--red); }
+
+    /* 3-Column Dark Footer */
+    footer { background: #1e1e20; color: #f1f5f9; padding: 36px 0 22px; border-top: 3px solid var(--red); }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-bottom: 22px; }
+    footer h4 { margin: 0 0 12px; font-size: 15.5px; color: #fff; padding-bottom: 6px; border-bottom: 1px solid var(--red); }
+    footer ul { list-style: none; margin: 0; padding: 0; }
+    footer li { padding: 6px 0; border-bottom: 1px solid #333; font-size: 13.5px; }
+    footer li a { color: #e2e8f0; }
+    footer li a:hover { color: #fda4af; }
+    .foot-bottom { text-align: center; font-size: 13px; color: #cbd5e1; padding-top: 12px; border-top: 1px solid #333; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ring { width: 140px; height: 140px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .grid, .footer-grid { grid-template-columns: 1fr; }
+      .ring { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.6-.1-2.9-.1C11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0 3.3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 10.7a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm6.8-11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="head">
+    <div class="wrap">
+      <h1 class="site-title">RedRing</h1>
+      <p class="site-desc">Fast Red &amp; Blue AdSense-Ready Blogger Theme</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <div class="links">
+        <a href="#">होम</a>
+        <a href="#">समाचार</a>
+        <a href="#">टेक्नोलॉजी</a>
+        <a href="#">हमारे बारे में</a>
+        <a href="#">संपर्क</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="ticker">
+      <b>पुरानी पोस्ट</b>
+      <div class="ticker-view">
+        <div class="ticker-track">
+          <a href="#">&bull; Online Earning Tips</a>
+          <a href="#">&bull; Free AI Image Prompt</a>
+          <a href="#">&bull; Blogging SEO Guide</a>
+          <a href="#">&bull; Tech News Updates</a>
+          <a href="#">&bull; Electricity Bill Calculator</a>
+          <a href="#">&bull; Online Earning Tips</a>
+          <a href="#">&bull; Free AI Image Prompt</a>
+          <a href="#">&bull; Blogging SEO Guide</a>
+          <a href="#">&bull; Tech News Updates</a>
+          <a href="#">&bull; Electricity Bill Calculator</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="featured">
+      <a href="#"><div class="ring"><b>AI PROMPT</b></div><span>Free AI Prompt</span></a>
+      <a href="#"><div class="ring"><b>TEAM</b></div><span>Team Guide</span></a>
+      <a href="#"><div class="ring"><b class="alt">EARNING</b></div><span>Online Earning</span></a>
+      <a href="#"><div class="ring"><b>TECH</b></div><span>Tech Demo</span></a>
+    </section>
+
+    <div class="layout">
+      <div class="grid">
+        <article class="card">
+          <div class="thumb">AI PROMPT</div>
+          <div class="card-body">
+            <h3><a href="#">Free AI Image Prompt Generator Guide</a></h3>
+            <p>Create detailed, professional AI image prompts quickly for your blog thumbnails.</p>
+            <div class="meta">Dec 30, 2026</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb img-alt">EARNING</div>
+          <div class="card-body">
+            <h3><a href="#">Smart Online Earning Tips for Beginners</a></h3>
+            <p>Actionable blogging and content ideas to grow steady traffic and income.</p>
+            <div class="meta">Dec 29, 2026</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">SEO</div>
+          <div class="card-body">
+            <h3><a href="#">Fast On-Page SEO Checklist for Blogger</a></h3>
+            <p>Improve search visibility with clean headings, meta descriptions, and fast loads.</p>
+            <div class="meta">Dec 28, 2026</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">ADSENSE</div>
+          <div class="card-body">
+            <h3><a href="#">Best AdSense Slot Placements That Convert</a></h3>
+            <p>RedRing includes 3 built-in ad sections directly inside Blogger Layout.</p>
+            <div class="meta">Dec 27, 2026</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">SPEED</div>
+          <div class="card-body">
+            <h3><a href="#">Why Lightweight XML Themes Rank Better</a></h3>
+            <p>Only 13.5 KB ultra-light code helps pages open almost instantaneously on mobile.</p>
+            <div class="meta">Dec 26, 2026</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">MOBILE</div>
+          <div class="card-body">
+            <h3><a href="#">Mobile-First Reading Layout for Hindi Blogs</a></h3>
+            <p>Sharp Devanagari typography with comfortable spacing for phone readers.</p>
+            <div class="meta">Dec 25, 2026</div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div class="widget">
+          <h3>खोजें</h3>
+          <div class="search-box">
+            <input type="text" placeholder="Search this blog" />
+            <button type="button">Search</button>
+          </div>
+        </div>
+        <div class="widget">
+          <h3>Popular Posts</h3>
+          <ul class="w-list">
+            <li><a href="#">Free AI Image Prompt Generator Guide</a></li>
+            <li><a href="#">Smart Online Earning Tips for Beginners</a></li>
+            <li><a href="#">Fast On-Page SEO Checklist for Blogger</a></li>
+          </ul>
+        </div>
+        <div class="widget">
+          <h3>श्रेणियाँ</h3>
+          <ul class="w-list">
+            <li><a href="#">AI Prompts</a></li>
+            <li><a href="#">Online Earning</a></li>
+            <li><a href="#">Tech News</a></li>
+            <li><a href="#">SEO Tips</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>About</h4>
+          <p style="font-size:13.5px;margin:0;color:#cbd5e1;">RedRing is a super-lightweight 13.5 KB red &amp; blue AdSense-ready Blogger theme with spinning story rings, smooth ticker, and 3-column footer.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">AI Prompts</a></li>
+            <li><a href="#">Online Earning</a></li>
+            <li><a href="#">Tech News</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">RedRing | All Rights Reserved</div>
+    </div>
+  </footer>
+
+</body>
+</html>
